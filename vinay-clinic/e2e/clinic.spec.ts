@@ -1,13 +1,21 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
-import { healthy, mailLink, totp } from "./helpers";
+import { problems, mailLink, totp } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 
-const EMAIL = "sita@example.com", PASSWORD = "a long quiet river";
-let patientSide: BrowserContext, doctorSide: BrowserContext, patient: Page, doctor: Page, secret = "";
+const EMAIL = "sita@example.com",
+  PASSWORD = "a long quiet river";
+let patientSide: BrowserContext,
+  doctorSide: BrowserContext,
+  patient: Page,
+  doctor: Page,
+  secret = "";
 
 test.beforeAll(async ({ browser }) => {
-  [patientSide, doctorSide] = await Promise.all([browser.newContext({ viewport: { width: 390, height: 844 } }), browser.newContext({ viewport: { width: 1440, height: 900 } })]);
+  [patientSide, doctorSide] = await Promise.all([
+    browser.newContext({ viewport: { width: 390, height: 844 } }),
+    browser.newContext({ viewport: { width: 1440, height: 900 } }),
+  ]);
   [patient, doctor] = await Promise.all([patientSide.newPage(), doctorSide.newPage()]);
 });
 test.afterAll(async () => {
@@ -183,7 +191,9 @@ test("messages follow the doctor's hours", async () => {
   await patient.goto("/patient/ask");
   await doctor.goto("/doctor/settings?tab=hours");
   const special = doctor.locator("section", { hasText: "Holidays and special days" });
-  await special.getByLabel("Day", { exact: true }).fill(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(new Date()));
+  await special
+    .getByLabel("Day", { exact: true })
+    .fill(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(new Date()));
   await special.getByLabel("For").selectOption("communication");
   await special.getByLabel("Opens").fill("00:00");
   await special.getByLabel("Closes").fill("23:59");
@@ -197,6 +207,7 @@ test("messages follow the doctor's hours", async () => {
   await doctor.getByRole("link", { name: /Sita/ }).click();
   await doctor.getByLabel("Write a reply").fill("Warm water is better.");
   await doctor.getByRole("button", { name: "Send" }).click();
+  await expect(doctor.getByRole("listitem").filter({ hasText: "Warm water is better." })).toBeVisible();
   await patient.reload();
   await expect(patient.getByText("Warm water is better.")).toBeVisible();
 });
@@ -217,21 +228,75 @@ test("published details and Nepali text reach the website", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("आयुर्वेदिक");
 });
 
-const PUBLIC = ["/", "/about", "/services", "/our-doctor", "/contact", "/privacy", "/emergency", "/login", "/register", "/forgot", "/waiting-room"];
-const PATIENT = ["", "/records", "/book", "/ask", "/appointments", "/family", "/notifications", "/billing", "/therapy", "/packages", "/account", "/medicine"].map((p) => `/patient${p}`);
-const DOCTOR = ["", "/queue", "/appointments?view=week", "/follow-ups", "/patients", "/medicines", "/templates", "/messages", "/notifications", "/billing", "/pharmacy", "/panchakarma", "/packages", "/reports", "/settings", "/settings?tab=hours", "/settings?tab=services", "/settings?tab=rules", "/audit", "/security"].map((p) => `/doctor${p}`);
+const PUBLIC = [
+  "/",
+  "/about",
+  "/services",
+  "/our-doctor",
+  "/contact",
+  "/privacy",
+  "/emergency",
+  "/login",
+  "/register",
+  "/forgot",
+  "/waiting-room",
+];
+const PATIENT = [
+  "",
+  "/records",
+  "/book",
+  "/ask",
+  "/appointments",
+  "/family",
+  "/notifications",
+  "/billing",
+  "/therapy",
+  "/packages",
+  "/account",
+  "/medicine",
+].map((p) => `/patient${p}`);
+const DOCTOR = [
+  "",
+  "/queue",
+  "/appointments?view=week",
+  "/follow-ups",
+  "/patients",
+  "/medicines",
+  "/templates",
+  "/messages",
+  "/notifications",
+  "/billing",
+  "/pharmacy",
+  "/panchakarma",
+  "/packages",
+  "/reports",
+  "/settings",
+  "/settings?tab=hours",
+  "/settings?tab=services",
+  "/settings?tab=rules",
+  "/audit",
+  "/security",
+].map((p) => `/doctor${p}`);
 
 for (const width of [360, 768, 1440]) {
   test(`pages are accessible and fit at ${width}px`, async ({ page }) => {
     test.setTimeout(180_000);
-    for (const [target, paths] of [[page, PUBLIC], [patient, PATIENT], [doctor, DOCTOR]] as const) {
+    const found: string[] = [];
+    for (const [target, paths] of [
+      [page, PUBLIC],
+      [patient, PATIENT],
+      [doctor, DOCTOR],
+    ] as const) {
       await target.setViewportSize({ width, height: 900 });
-      for (const path of paths) await healthy(target, path);
+      for (const path of paths) found.push(...(await problems(target, path)));
     }
+    expect(found).toEqual([]);
   });
 }
 
 test("pages hold up in the dark theme", async () => {
   await patientSide.addCookies([{ name: "theme", value: "lights", url: "http://localhost:3100" }]);
-  for (const path of ["/", ...PATIENT.slice(0, 4)]) await healthy(patient, path);
+  const found: string[] = [];
+  for (const path of ["/", ...PATIENT]) found.push(...(await problems(patient, path)));
+  expect(found).toEqual([]);
 });

@@ -13,13 +13,26 @@ import { RecordSheet } from "@/ui/record";
 export const metadata = { title: "Prescription" };
 
 export default async function Record({ params }: { params: Promise<{ id: string }> }) {
-  const [{ t, lang }, { actor }, { profile }, { id }] = await Promise.all([i18n(), requirePatient(), clinicInfo(), params]);
+  const [{ t, lang }, { actor }, { profile }, { id }] = await Promise.all([
+    i18n(),
+    requirePatient(),
+    clinicInfo(),
+    params,
+  ]);
   if (!z.uuid().safeParse(id).success) notFound();
   const [record] = await withActor(actor, (q) => releasedFor(q, { encounterId: id }));
   if (!record) notFound();
   return (
     <div className="grid gap-4">
-      <div className="no-print flex justify-between gap-2"><ButtonLink href="/patient/records" variant="ghost">{t.common.back}</ButtonLink><PrintButton><Printer size={20} />{t.records.print}</PrintButton></div>
+      <div className="no-print flex justify-between gap-2">
+        <ButtonLink href="/patient/records" variant="ghost">
+          {t.common.back}
+        </ButtonLink>
+        <PrintButton>
+          <Printer size={20} />
+          {t.records.print}
+        </PrintButton>
+      </div>
       <RecordSheet record={record} profile={profile} t={t} lang={lang} />
     </div>
   );

@@ -10,7 +10,12 @@ export function TabBar({ tabs }: { tabs: { href: string; label: string; icon: Re
     <nav className="tabbar no-print md:static md:mx-6 md:flex md:gap-2 md:border-0 md:bg-transparent md:p-0">
       {tabs.map(({ href, label, icon, on }) => {
         const here = href === "/patient" ? path === href : path.startsWith(href);
-        return <Link key={href} href={href} aria-current={here ? "page" : undefined}><span>{here ? on : icon}</span>{label}</Link>;
+        return (
+          <Link key={href} href={href} aria-current={here ? "page" : undefined}>
+            <span>{here ? on : icon}</span>
+            {label}
+          </Link>
+        );
       })}
     </nav>
   );

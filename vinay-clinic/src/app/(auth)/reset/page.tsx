@@ -10,7 +10,14 @@ export default async function Reset({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       <h1 className="text-title">{t.auth.newTitle}</h1>
-      {token ? <ResetForm t={t.auth} token={token} /> : <><Alert tone="live" icon={<CircleAlert size={20} />} title={t.auth.badLink} /><ButtonLink href="/forgot">{t.auth.again}</ButtonLink></>}
+      {token ? (
+        <ResetForm t={t.auth} token={token} />
+      ) : (
+        <>
+          <Alert tone="live" icon={<CircleAlert size={20} />} title={t.auth.badLink} />
+          <ButtonLink href="/forgot">{t.auth.again}</ButtonLink>
+        </>
+      )}
     </>
   );
 }

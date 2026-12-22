@@ -6,27 +6,51 @@ import { releasedFor } from "./encounters";
 
 export type Slot = (typeof SLOTS)[number];
 export const SLOTS = ["morning", "noon", "evening", "night", "other"] as const;
-export type Dose = { encounterId: string; revision: number; item: number; slot: Slot; medicine: Item; taken: boolean | null };
+export type Dose = {
+  encounterId: string;
+  revision: number;
+  item: number;
+  slot: Slot;
+  medicine: Item;
+  taken: boolean | null;
+};
 
 export async function schedule(q: Q, patientId: string, day = today()): Promise<Dose[]> {
   const records = await releasedFor(q, { patientId });
   const logged = await q<{ encounter_id: string; revision: number; item: number; slot: Slot; taken: boolean }>`
     select * from medication_adherence where patient_id = ${patientId} and day = ${day}`;
-  return records.flatMap((r) => r.content.items.flatMap((medicine, item) => {
-    const start = today(r.visit_date);
-    if (!medicine.days || day < start || day >= addDays(start, medicine.days)) return [];
-    const slots: Slot[] = medicine.times.length ? medicine.times : ["other"];
-    return slots.map((slot) => ({
-      encounterId: r.encounter_id, revision: r.revision, item, slot, medicine,
-      taken: logged.find((l) => l.encounter_id === r.encounter_id && l.revision === r.revision && l.item === item && l.slot === slot)?.taken ?? null,
-    }));
-  }));
+  return records.flatMap((r) =>
+    r.content.items.flatMap((medicine, item) => {
+      const start = today(r.visit_date);
+      if (!medicine.days || day < start || day >= addDays(start, medicine.days)) return [];
+      const slots: Slot[] = medicine.times.length ? medicine.times : ["other"];
+      return slots.map((slot) => ({
+        encounterId: r.encounter_id,
+        revision: r.revision,
+        item,
+        slot,
+        medicine,
+        taken:
+          logged.find(
+            (l) => l.encounter_id === r.encounter_id && l.revision === r.revision && l.item === item && l.slot === slot,
+          )?.taken ?? null,
+      }));
+    }),
+  );
 }
 
-export const recordDose = (actor: Actor, patientId: string, d: { encounterId: string; revision: number; item: number; slot: Slot; taken: boolean }) =>
+export const recordDose = (
+  actor: Actor,
+  patientId: string,
+  d: { encounterId: string; revision: number; item: number; slot: Slot; taken: boolean },
+) =>
   withActor(actor, async (q) => {
     const due = await schedule(q, patientId);
-    if (!due.some((x) => x.encounterId === d.encounterId && x.revision === d.revision && x.item === d.item && x.slot === d.slot)) {
+    if (
+      !due.some(
+        (x) => x.encounterId === d.encounterId && x.revision === d.revision && x.item === d.item && x.slot === d.slot,
+      )
+    ) {
       throw new AppError("NOT_FOUND", "That medicine is not on today's list.");
     }
     await q`insert into medication_adherence (encounter_id, revision, item, day, slot, patient_id, taken, recorded_by)

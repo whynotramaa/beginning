@@ -16,11 +16,20 @@ if (!password) {
 if (password.length < 12) throw new Error("The password needs at least 12 characters");
 
 const ctx = await auth().$context;
-const user = await ctx.internalAdapter.createUser({
-  email: email.toLowerCase(), name, emailVerified: true, role: "DOCTOR,SUPER_ADMIN",
-}, { method: "admin" });
+const user = await ctx.internalAdapter.createUser(
+  {
+    email: email.toLowerCase(),
+    name,
+    emailVerified: true,
+    role: "DOCTOR,SUPER_ADMIN",
+  },
+  { method: "admin" },
+);
 await ctx.internalAdapter.linkAccount({
-  userId: user.id, providerId: "credential", accountId: user.id, password: await ctx.password.hash(password),
+  userId: user.id,
+  providerId: "credential",
+  accountId: user.id,
+  password: await ctx.password.hash(password),
 });
 console.log(`Created ${email}. The first sign-in asks for an authenticator app.`);
 await pool().end();

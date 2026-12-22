@@ -9,5 +9,7 @@ createServer(async (request, response) => {
     for await (const chunk of request) body += chunk;
     mails.push(JSON.parse(body));
   }
-  response.setHeader("Content-Type", "application/json").end(JSON.stringify(request.url === "/mails" ? mails : { id: crypto.randomUUID() }));
+  response
+    .setHeader("Content-Type", "application/json")
+    .end(JSON.stringify(request.url === "/mails" ? mails : { id: crypto.randomUUID() }));
 }).listen(Number(process.env.PORT));

@@ -7,4 +7,7 @@ export const rupees = z.string().transform((value, ctx) => {
   return paisa;
 });
 
-export const optionalId = z.union([z.literal(""), z.uuid()]).default("").transform((v) => v || null);
+export const optionalId = z
+  .union([z.literal(""), z.uuid()])
+  .default("")
+  .transform((v) => v || null);

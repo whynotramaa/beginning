@@ -11,8 +11,21 @@ export default async function Account() {
   const text = { t: t.account, failed: t.auth.failed };
   return (
     <Page title={t.account.title}>
-      <Card title={t.account.details}><Facts items={[[t.person.name, user.name], [t.auth.email, user.email], [t.person.phone, user.phone]]} /><div className="mt-6 border-t border-line pt-6"><MailForm {...text} language={user.language ?? "en"} email={user.emailUpdates !== false} /></div></Card>
-      <Card title={t.account.password}><PasswordForm {...text} /></Card>
+      <Card title={t.account.details}>
+        <Facts
+          items={[
+            [t.person.name, user.name],
+            [t.auth.email, user.email],
+            [t.person.phone, user.phone],
+          ]}
+        />
+        <div className="mt-6 border-t border-line pt-6">
+          <MailForm {...text} language={user.language ?? "en"} email={user.emailUpdates !== false} />
+        </div>
+      </Card>
+      <Card title={t.account.password}>
+        <PasswordForm {...text} />
+      </Card>
       <Sessions />
     </Page>
   );

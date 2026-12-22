@@ -12,12 +12,23 @@ export function Toaster() {
   const [note, setNote] = useState<Note | null>(null);
   useEffect(() => {
     push = (text) => setNote({ id: ++next, text });
-    return () => { push = undefined; };
+    return () => {
+      push = undefined;
+    };
   }, []);
   useEffect(() => {
     if (!note) return;
     const timer = setTimeout(() => setNote(null), 3200);
     return () => clearTimeout(timer);
   }, [note]);
-  return <div className="toaster" role="status">{note && <div key={note.id} className="toast"><CircleCheck size={20} /><span className="font-medium">{note.text}</span></div>}</div>;
+  return (
+    <div className="toaster" role="status">
+      {note && (
+        <div key={note.id} className="toast">
+          <CircleCheck size={20} />
+          <span className="font-medium">{note.text}</span>
+        </div>
+      )}
+    </div>
+  );
 }

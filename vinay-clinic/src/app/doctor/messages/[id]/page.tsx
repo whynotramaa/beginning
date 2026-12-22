@@ -20,8 +20,18 @@ export default async function Conversation({ params }: { params: Promise<{ id: s
   });
   if (!d) notFound();
   return (
-    <Page title={d.patient.full_name} action={<ButtonLink href={`/doctor/patients/${id}`}>Patient record</ButtonLink>}><Live every={10_000} />
-      <Card><div className="grid gap-5">{d.messages.length ? <Thread messages={d.messages} mine="doctor" lang="en" /> : <Empty title="No messages yet" />}<Composer action={reply} patient={id} label="Write a reply" send="Send" /></div></Card>
+    <Page title={d.patient.full_name} action={<ButtonLink href={`/doctor/patients/${id}`}>Patient record</ButtonLink>}>
+      <Live every={10_000} />
+      <Card>
+        <div className="grid gap-5">
+          {d.messages.length ? (
+            <Thread messages={d.messages} mine="doctor" lang="en" />
+          ) : (
+            <Empty title="No messages yet" />
+          )}
+          <Composer action={reply} patient={id} label="Write a reply" send="Send" />
+        </div>
+      </Card>
     </Page>
   );
 }

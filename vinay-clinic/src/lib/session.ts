@@ -23,7 +23,10 @@ export const requirePatient = cache(async () => {
   const s = await requireUser();
   if (s.staff) redirect("/doctor");
   const actor: Actor & { userId: string } = { userId: s.user.id };
-  const { people, features } = await withActor(actor, async (q) => ({ people: await profiles(q, actor), features: await flags(q) }));
+  const { people, features } = await withActor(actor, async (q) => ({
+    people: await profiles(q, actor),
+    features: await flags(q),
+  }));
   if (!people.length) redirect("/welcome");
   const chosen = (await cookies()).get("patient")?.value;
   return { user: s.user, actor, people, features, active: people.find((p) => p.id === chosen) ?? people[0]! };

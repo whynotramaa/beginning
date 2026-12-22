@@ -4,7 +4,12 @@ import { neErrors } from "@/messages/ne-errors";
 import { i18n } from "./i18n";
 
 export class AppError extends Error {
-  constructor(public code: string, message: string) { super(message); }
+  constructor(
+    public code: string,
+    message: string,
+  ) {
+    super(message);
+  }
 }
 
 export type Result = { ok?: string; error?: string } | null;
@@ -14,9 +19,13 @@ function explain(e: unknown): { code: string; message: string } {
   if (e instanceof ZodError) {
     const issue = e.issues[0];
     const field = issue?.path.join(" ").replaceAll("_", " ");
-    return { code: "FORM", message: issue ? `Check ${field || "the form"}: ${issue.message}` : "Please check the form." };
+    return {
+      code: "FORM",
+      message: issue ? `Check ${field || "the form"}: ${issue.message}` : "Please check the form.",
+    };
   }
-  if (["22P02", "22007", "22008"].includes((e as { code?: string })?.code ?? "")) return { code: "FORM", message: "That link or value is not valid." };
+  if (["22P02", "22007", "22008"].includes((e as { code?: string })?.code ?? ""))
+    return { code: "FORM", message: "That link or value is not valid." };
   console.error(e);
   return { code: "UNKNOWN", message: "Something went wrong and nothing was saved. Please try again." };
 }

@@ -14,11 +14,22 @@ export const metadata = { title: "Bill" };
 export default async function Bill({ params }: { params: Promise<{ id: string }> }) {
   const [{ t, lang }, { actor }, { id }] = await Promise.all([i18n(), requirePatient(), params]);
   if (!z.uuid().safeParse(id).success) notFound();
-  const data = await withActor(actor, async (q) => ({ invoice: (await listInvoices(q, { id }))[0], ...(await invoiceDetail(q, id)) }));
+  const data = await withActor(actor, async (q) => ({
+    invoice: (await listInvoices(q, { id }))[0],
+    ...(await invoiceDetail(q, id)),
+  }));
   if (!data.invoice) notFound();
   return (
     <div className="grid gap-4">
-      <div className="no-print flex justify-between gap-2"><ButtonLink href="/patient/billing" variant="ghost">{t.common.back}</ButtonLink><PrintButton><Printer size={20} />{t.records.print}</PrintButton></div>
+      <div className="no-print flex justify-between gap-2">
+        <ButtonLink href="/patient/billing" variant="ghost">
+          {t.common.back}
+        </ButtonLink>
+        <PrintButton>
+          <Printer size={20} />
+          {t.records.print}
+        </PrintButton>
+      </div>
       <InvoiceSheet invoice={data.invoice} lines={data.lines} payments={data.payments} t={t} lang={lang} />
     </div>
   );

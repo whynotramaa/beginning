@@ -6,5 +6,15 @@ export const metadata = { title: "Create account" };
 
 export default async function Register() {
   const { t, lang } = await i18n();
-  return <><RegisterForm t={t.auth} lang={lang} /><p>{t.auth.hasAccount} <Link className="font-semibold underline" href="/login">{t.auth.signIn}</Link></p></>;
+  return (
+    <>
+      <RegisterForm t={t.auth} lang={lang} />
+      <p>
+        {t.auth.hasAccount}{" "}
+        <Link className="font-semibold underline" href="/login">
+          {t.auth.signIn}
+        </Link>
+      </p>
+    </>
+  );
 }

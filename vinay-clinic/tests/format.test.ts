@@ -5,7 +5,8 @@ import { render } from "@/lib/email";
 
 describe("format", () => {
   it("normalizes Nepal phone numbers", () => {
-    for (const s of ["9841234567", "+977 984-1234567", "00977 9841234567", "९८४१२३४५६७"]) expect(normalizePhone(s)).toBe("+9779841234567");
+    for (const s of ["9841234567", "+977 984-1234567", "00977 9841234567", "९८४१२३४५६७"])
+      expect(normalizePhone(s)).toBe("+9779841234567");
     for (const s of ["", "12345", "someone@example.com", "+91 9841234567"]) expect(normalizePhone(s)).toBeNull();
   });
   it("keeps money exact", () => {

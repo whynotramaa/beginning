@@ -8,10 +8,23 @@ import { requireStaff } from "@/lib/session";
 
 const id = z.uuid();
 
-export async function autosave(encounter: string, version: number, chart: unknown, notes: string): Promise<{ version: number } | { error: string }> {
+export async function autosave(
+  encounter: string,
+  version: number,
+  chart: unknown,
+  notes: string,
+): Promise<{ version: number } | { error: string }> {
   const { actor } = await requireStaff();
   try {
-    return { version: await saveDraft(actor, id.parse(encounter), z.number().int().parse(version), chart, z.string().parse(notes)) };
+    return {
+      version: await saveDraft(
+        actor,
+        id.parse(encounter),
+        z.number().int().parse(version),
+        chart,
+        z.string().parse(notes),
+      ),
+    };
   } catch (e) {
     return { error: await errorMessage(e) };
   }

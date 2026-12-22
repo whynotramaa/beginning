@@ -8,7 +8,8 @@ export default defineConfig({
 
 export function testEnv() {
   return {
-    DATABASE_MIGRATION_URL: process.env.TEST_DATABASE_MIGRATION_URL ?? "postgresql://clinic_owner:ownerpw@localhost:5432/vinay_rebuild_test",
+    DATABASE_MIGRATION_URL:
+      process.env.TEST_DATABASE_MIGRATION_URL ?? "postgresql://clinic_owner:ownerpw@localhost:5432/vinay_rebuild_test",
     DATABASE_URL: process.env.TEST_DATABASE_URL ?? "postgresql://clinic_app:apppw@localhost:5432/vinay_rebuild_test",
     BETTER_AUTH_SECRET: "test-only-secret-test-only-secret-1234",
     BETTER_AUTH_URL: "http://localhost:3100",

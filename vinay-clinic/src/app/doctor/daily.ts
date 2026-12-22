@@ -23,17 +23,25 @@ export const moveEntry = staffAction(async (actor, data) => {
   if (encounter) redirect(`/doctor/consultations/${encounter}`);
 });
 
-export const decide = staffAction(async (actor, data) => decideUrgent(actor, id.parse(data.get("id")), data.get("approve") === "yes"));
+export const decide = staffAction(async (actor, data) =>
+  decideUrgent(actor, id.parse(data.get("id")), data.get("approve") === "yes"),
+);
 
 export const giveToken = staffAction(async (actor, data) => {
-  const entry = await checkIn(actor, { patientId: id.parse(data.get("patient")), appointmentId: text(data, "visit") || undefined });
+  const entry = await checkIn(actor, {
+    patientId: id.parse(data.get("patient")),
+    appointmentId: text(data, "visit") || undefined,
+  });
   return `Token ${token(entry.token)}`;
 });
 
 export const bookFor = staffAction(async (actor, data) => {
   await book(actor, {
-    patientId: id.parse(data.get("patient")), serviceId: id.parse(data.get("service")), startsAt: instant.parse(data.get("slot")),
-    reason: text(data, "reason").slice(0, 500), requestKey: id.parse(data.get("request_key")),
+    patientId: id.parse(data.get("patient")),
+    serviceId: id.parse(data.get("service")),
+    startsAt: instant.parse(data.get("slot")),
+    reason: text(data, "reason").slice(0, 500),
+    requestKey: id.parse(data.get("request_key")),
   });
   return "Visit booked";
 });
@@ -51,8 +59,13 @@ export const cancelFor = staffAction(async (actor, data) => {
 export const missed = staffAction(async (actor, data) => markNoShow(actor, id.parse(data.get("visit"))));
 
 export const closeFollowUp = staffAction(async (actor, data) => {
-  await withActor(actor, (q) => q`update follow_ups set status = ${data.get("status") === "DONE" ? "DONE" : "CANCELLED"} where id = ${id.parse(data.get("id"))} and status = 'OPEN'`);
+  await withActor(
+    actor,
+    (q) =>
+      q`update follow_ups set status = ${data.get("status") === "DONE" ? "DONE" : "CANCELLED"} where id = ${id.parse(data.get("id"))} and status = 'OPEN'`,
+  );
 });
 
 export const reply = staffAction(async (actor, data) =>
-  sendMessage(actor, id.parse(data.get("patient")), z.string().min(1).max(2000).parse(text(data, "body"))));
+  sendMessage(actor, id.parse(data.get("patient")), z.string().min(1).max(2000).parse(text(data, "body"))),
+);

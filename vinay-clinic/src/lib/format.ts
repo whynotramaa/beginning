@@ -8,10 +8,13 @@ export const weekday = (day: string) => new Date(`${day}T00:00:00Z`).getUTCDay()
 
 const loc = (lang?: string) => (lang === "ne" ? "ne-NP" : "en-GB");
 export const fmtDate = (d: Date | string, lang?: string) =>
-  new Intl.DateTimeFormat(loc(lang), { timeZone: TZ, day: "numeric", month: "short", year: "numeric" })
-    .format(typeof d === "string" && d.length === 10 ? at(d, "12:00") : new Date(d));
+  new Intl.DateTimeFormat(loc(lang), { timeZone: TZ, day: "numeric", month: "short", year: "numeric" }).format(
+    typeof d === "string" && d.length === 10 ? at(d, "12:00") : new Date(d),
+  );
 export const fmtTime = (d: Date | string, lang?: string) =>
-  new Intl.DateTimeFormat(loc(lang), { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(d));
+  new Intl.DateTimeFormat(loc(lang), { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true }).format(
+    new Date(d),
+  );
 export const fmtDateTime = (d: Date | string, lang?: string) => `${fmtDate(d, lang)}, ${fmtTime(d, lang)}`;
 
 export const npr = (paisa: number) =>

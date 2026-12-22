@@ -9,7 +9,8 @@ const isDay = (d?: string) => Boolean(d && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Num
 export function range(kind: string, from?: string, to?: string): { from: string; to: string } {
   const now = today();
   if (kind === "custom") {
-    if (!isDay(from) || !isDay(to) || from! > to! || addDays(from!, 366) < to!) throw new AppError("INVALID", "Choose a valid range of up to one year.");
+    if (!isDay(from) || !isDay(to) || from! > to! || addDays(from!, 366) < to!)
+      throw new AppError("INVALID", "Choose a valid range of up to one year.");
     return { from: from!, to: to! };
   }
   if (kind === "week") return { from: addDays(now, -weekday(now)), to: now };
@@ -18,14 +19,28 @@ export function range(kind: string, from?: string, to?: string): { from: string;
 }
 
 export type Report = {
-  patients: number; walk_ins: number; completed: number; wait_minutes: number | null; booked: number; cancelled: number; no_show: number;
-  follow_ups_due: number; follow_ups_kept: number; received: number; outstanding: number; medicine_sales: number; therapy_done: number; members_new: number;
+  patients: number;
+  walk_ins: number;
+  completed: number;
+  wait_minutes: number | null;
+  booked: number;
+  cancelled: number;
+  no_show: number;
+  follow_ups_due: number;
+  follow_ups_kept: number;
+  received: number;
+  outstanding: number;
+  medicine_sales: number;
+  therapy_done: number;
+  members_new: number;
 };
 
-export const report = (actor: Actor, r: { from: string; to: string }): Promise<Report> => withActor({ ...SYSTEM, doctor: true }, async (q) => {
-  assertAdmin(actor);
-  const from = at(r.from, "00:00"), to = at(addDays(r.to, 1), "00:00");
-  const [row] = await q<Report>`select
+export const report = (actor: Actor, r: { from: string; to: string }): Promise<Report> =>
+  withActor({ ...SYSTEM, doctor: true }, async (q) => {
+    assertAdmin(actor);
+    const from = at(r.from, "00:00"),
+      to = at(addDays(r.to, 1), "00:00");
+    const [row] = await q<Report>`select
     (select count(distinct patient_id) from queue_entries where day between ${r.from} and ${r.to} and status <> 'CANCELLED')::int patients,
     (select count(*) from queue_entries where day between ${r.from} and ${r.to} and appointment_id is null and status <> 'CANCELLED')::int walk_ins,
     (select count(*) from queue_entries where day between ${r.from} and ${r.to} and status = 'COMPLETED')::int completed,
@@ -41,14 +56,18 @@ export const report = (actor: Actor, r: { from: string; to: string }): Promise<R
     (select coalesce(sum(i.total_paisa), 0) from dispensing_requests d join invoices i on i.id = d.invoice_id where i.status = 'ISSUED' and d.closed_at >= ${from} and d.closed_at < ${to})::float medicine_sales,
     (select count(*) from therapy_sessions where starts_at >= ${from} and starts_at < ${to} and status = 'COMPLETED')::int therapy_done,
     (select count(*) from memberships where created_at >= ${from} and created_at < ${to})::int members_new`;
-  return row!;
-});
+    return row!;
+  });
 
-export const daily = (actor: Actor, r: { from: string; to: string }) => withActor(SYSTEM, async (q) => {
-  assertAdmin(actor);
-  return q<{ day: string; patients: number }>`select d::date as day, (select count(*) from queue_entries e where e.day = d::date and e.status <> 'CANCELLED')::int patients
+export const daily = (actor: Actor, r: { from: string; to: string }) =>
+  withActor(SYSTEM, async (q) => {
+    assertAdmin(actor);
+    return q<{
+      day: string;
+      patients: number;
+    }>`select d::date as day, (select count(*) from queue_entries e where e.day = d::date and e.status <> 'CANCELLED')::int patients
     from generate_series(${r.from}::date, ${r.to}::date, interval '1 day') d order by d`;
-});
+  });
 
 export const csvCell = (v: unknown) => {
   const s = String(v ?? "");

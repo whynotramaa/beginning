@@ -20,8 +20,15 @@ export const PUBLIC: Actor = { userId: null };
 
 export type Q = <T = any>(text: TemplateStringsArray, ...values: unknown[]) => Promise<T[]>;
 
-const tag = (client: pg.PoolClient): Q => async (text, ...values) =>
-  (await client.query(text.reduce((sql, part, i) => `${sql}$${i}${part}`), values)).rows;
+const tag =
+  (client: pg.PoolClient): Q =>
+  async (text, ...values) =>
+    (
+      await client.query(
+        text.reduce((sql, part, i) => `${sql}$${i}${part}`),
+        values,
+      )
+    ).rows;
 
 const setActor = (q: Q, a: Actor) => q`select
   set_config('app.user_id', ${a.userId ?? ""}, true),
@@ -40,7 +47,9 @@ export async function withActor<T>(actor: Actor, fn: (q: Q) => Promise<T>): Prom
     await client.query("commit");
     return out;
   } catch (e) {
-    await client.query("rollback").catch(() => { broken = true; });
+    await client.query("rollback").catch(() => {
+      broken = true;
+    });
     throw e;
   } finally {
     client.release(broken);

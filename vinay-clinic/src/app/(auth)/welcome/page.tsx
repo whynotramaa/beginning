@@ -17,17 +17,37 @@ export default async function Welcome() {
   if ((await withActor(actor, (q) => profiles(q, actor))).length) redirect("/patient");
   return (
     <>
-      <div><h1 className="text-title">{t.welcome.title}</h1><p className="mt-1 text-ink2">{t.welcome.lead}</p></div>
+      <div>
+        <h1 className="text-title">{t.welcome.title}</h1>
+        <p className="mt-1 text-ink2">{t.welcome.lead}</p>
+      </div>
       <ActionForm action={createSelf} quiet className="grid gap-5">
         <PersonFields t={t.person} name={s.user.name} />
-        <Tick name="consent" required label={<>{t.welcome.consent} <Link href="/privacy" target="_blank" className="underline">{t.footer.privacy}</Link></>} />
+        <Tick
+          name="consent"
+          required
+          label={
+            <>
+              {t.welcome.consent}{" "}
+              <Link href="/privacy" target="_blank" className="underline">
+                {t.footer.privacy}
+              </Link>
+            </>
+          }
+        />
         <Submit size="lg">{t.welcome.save}</Submit>
       </ActionForm>
-      <details className="more card"><summary>{t.welcome.claimTitle}</summary>
+      <details className="more card">
+        <summary>{t.welcome.claimTitle}</summary>
         <ActionForm action={claimRecord} quiet className="grid gap-4 pt-2">
-          <p className="text-ink2">{t.welcome.claim}</p><Hidden next="1" />
+          <p className="text-ink2">{t.welcome.claim}</p>
+          <Hidden next="1" />
           <Field label={t.family.code} name="code" required autoComplete="off" autoCapitalize="characters" />
-          <Select label={t.person.relation} name="relation" options={(["self", "child", "parent", "spouse", "other"] as const).map((r) => [r, t.person[r]])} />
+          <Select
+            label={t.person.relation}
+            name="relation"
+            options={(["self", "child", "parent", "spouse", "other"] as const).map((r) => [r, t.person[r]])}
+          />
           <Submit variant="soft">{t.family.connect}</Submit>
         </ActionForm>
       </details>

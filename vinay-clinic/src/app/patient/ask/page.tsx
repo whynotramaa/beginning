@@ -14,18 +14,46 @@ export const metadata = { title: "Ask Doctor" };
 export default async function Ask() {
   const [{ t, lang }, { actor, active, features }] = await Promise.all([i18n(), requirePatient()]);
   if (!features.messaging) return <Empty title={t.ask.off} />;
-  const { messages, hours, known } = await withActor(actor, async (q) => ({ messages: await thread(q, actor, active.id), hours: await communication(q), known: await hasVisited(q, active.id) }));
+  const { messages, hours, known } = await withActor(actor, async (q) => ({
+    messages: await thread(q, actor, active.id),
+    hours: await communication(q),
+    known: await hasVisited(q, active.id),
+  }));
   return (
     <Page title={t.ask.title} lead={active.full_name}>
       <Live every={hours.open ? 10_000 : 60_000} />
-      <Alert tone={hours.open ? "good" : undefined} icon={<Clock size={20} />} title={hours.open ? fill(t.ask.open, { t: fmtTime(hours.to!, lang) }) : t.ask.closed}>
+      <Alert
+        tone={hours.open ? "good" : undefined}
+        icon={<Clock size={20} />}
+        title={hours.open ? fill(t.ask.open, { t: fmtTime(hours.to!, lang) }) : t.ask.closed}
+      >
         {!hours.open && (hours.from ? fill(t.ask.next, { t: fmtDateTime(hours.from, lang) }) : t.ask.noNext)}
       </Alert>
-      <Card><div className="grid gap-5">
-        {messages.length ? <Thread messages={messages} mine="patient" lang={lang} /> : <Empty title={t.ask.none} action={!known && <ButtonLink href="/patient/book" variant="primary">{t.patient.tabs.book}</ButtonLink>}>{known ? t.ask.noneLead : t.ask.needVisit}</Empty>}
-        {known && hours.open && <Composer action={ask} patient={active.id} label={t.ask.input} send={t.ask.send} />}
-      </div></Card>
-      <p className="flex gap-2 text-ink2"><CircleAlert size={20} /><span>{t.ask.notUrgent}</span></p>
+      <Card>
+        <div className="grid gap-5">
+          {messages.length ? (
+            <Thread messages={messages} mine="patient" lang={lang} />
+          ) : (
+            <Empty
+              title={t.ask.none}
+              action={
+                !known && (
+                  <ButtonLink href="/patient/book" variant="primary">
+                    {t.patient.tabs.book}
+                  </ButtonLink>
+                )
+              }
+            >
+              {known ? t.ask.noneLead : t.ask.needVisit}
+            </Empty>
+          )}
+          {known && hours.open && <Composer action={ask} patient={active.id} label={t.ask.input} send={t.ask.send} />}
+        </div>
+      </Card>
+      <p className="flex gap-2 text-ink2">
+        <CircleAlert size={20} />
+        <span>{t.ask.notUrgent}</span>
+      </p>
     </Page>
   );
 }

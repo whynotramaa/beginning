@@ -18,10 +18,28 @@ export default async function Documents() {
   return (
     <Page title={t.documents.title} lead={`${active.full_name}. ${t.documents.lead}`}>
       <Upload patient={active.id} t={t.documents} />
-      <Card>{items.length ? <ul className="rows">{items.map((d) => (
-        <li key={d.id} className="flex flex-wrap items-center gap-3"><DocumentLink id={d.id} name={d.filename} detail={fmtDate(d.created_at, lang)} /><Badge tone={d.status === "ACCEPTED" ? "good" : undefined}>{t.documents[d.status as "RECEIVED"]}</Badge>
-          {d.status === "RECEIVED" && <ActionForm action={withdrawDocument}><Hidden id={d.id} /><HoldSubmit size="sm" hint={t.visits.hold}>{t.documents.remove}</HoldSubmit></ActionForm>}</li>))}</ul>
-        : <Empty title={t.documents.none} />}</Card>
+      <Card>
+        {items.length ? (
+          <ul className="rows">
+            {items.map((d) => (
+              <li key={d.id} className="flex flex-wrap items-center gap-3">
+                <DocumentLink id={d.id} name={d.filename} detail={fmtDate(d.created_at, lang)} />
+                <Badge tone={d.status === "ACCEPTED" ? "good" : undefined}>{t.documents[d.status as "RECEIVED"]}</Badge>
+                {d.status === "RECEIVED" && (
+                  <ActionForm action={withdrawDocument}>
+                    <Hidden id={d.id} />
+                    <HoldSubmit size="sm" hint={t.visits.hold}>
+                      {t.documents.remove}
+                    </HoldSubmit>
+                  </ActionForm>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Empty title={t.documents.none} />
+        )}
+      </Card>
     </Page>
   );
 }

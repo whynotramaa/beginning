@@ -11,9 +11,13 @@ export async function ServiceCard({ service: s }: { service: Service }) {
       <span className="min-w-0 flex-1">
         <span className="block font-head text-heading font-semibold">{pick(s.name_en, s.name_ne)}</span>
         <span className="block text-ink2">{pick(s.description_en, s.description_ne)}</span>
-        <span className="mt-1 block text-label text-ink3">{s.duration_minutes} {t.services.minutes} · {s.price_paisa ? npr(s.price_paisa) : t.services.free}</span>
+        <span className="mt-1 block text-label text-ink3">
+          {s.duration_minutes} {t.services.minutes} · {s.price_paisa ? npr(s.price_paisa) : t.services.free}
+        </span>
       </span>
-      <span className="text-ink3" title={t.services.bookThis}><ArrowRight size={20} /></span>
+      <span className="text-ink3" title={t.services.bookThis}>
+        <ArrowRight size={20} />
+      </span>
     </Link>
   );
 }

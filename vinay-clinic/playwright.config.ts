@@ -9,9 +9,18 @@ export default defineConfig({
   workers: 1,
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  use: { baseURL: env.BETTER_AUTH_URL, reducedMotion: "reduce", launchOptions: { executablePath: process.env.CHROMIUM_PATH } },
+  use: {
+    baseURL: env.BETTER_AUTH_URL,
+    reducedMotion: "reduce",
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH },
+  },
   webServer: [
     { command: "tsx e2e/mailbox.ts", url: `http://localhost:${MAIL_PORT}/health`, env: { PORT: String(MAIL_PORT) } },
-    { command: "tsx e2e/prepare.ts && next build && next start -p 3100", url: `${env.BETTER_AUTH_URL}/api/health`, env, timeout: 240_000 },
+    {
+      command: "tsx e2e/prepare.ts && next build && next start -p 3100",
+      url: `${env.BETTER_AUTH_URL}/api/health`,
+      env,
+      timeout: 240_000,
+    },
   ],
 });
