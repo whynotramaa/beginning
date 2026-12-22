@@ -47,6 +47,7 @@ const create = () => betterAuth({
       role: { type: "string", required: true, defaultValue: "PATIENT", input: false },
       phone: { type: "string", required: false },
       language: { type: "string", required: false, defaultValue: "en" },
+      emailUpdates: { type: "boolean", required: false, defaultValue: true },
     },
   },
   session: { expiresIn: 60 * 60 * 24 * 14, updateAge: 60 * 60 * 24 },

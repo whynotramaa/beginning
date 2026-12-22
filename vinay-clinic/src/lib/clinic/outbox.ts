@@ -4,7 +4,7 @@ import { addDays, at, today } from "../format";
 import { notice } from "../notices";
 import { guardianIds, notify } from "./common";
 
-type Job = { id: number; kind: string; params: Record<string, string>; href: string; attempts: number; dedupe_key: string; email: string; language: string };
+type Job = { id: number; kind: string; params: Record<string, string>; href: string; attempts: number; dedupe_key: string; email: string; wanted: boolean; language: string };
 const MAX_ATTEMPTS = 6;
 
 export async function flushOutbox(batch = 20) {
@@ -12,17 +12,17 @@ export async function flushOutbox(batch = 20) {
       select id from outbox where status = 'PENDING' and next_attempt_at <= now() order by id limit ${batch} for update skip locked
     ) update outbox o set attempts = attempts + 1, next_attempt_at = now() + interval '2 minutes'
     from due, "user" u where o.id = due.id and u.id = o.user_id
-    returning o.id, o.kind, o.params, o.href, o.attempts, o.dedupe_key, u.email, coalesce(u.language, 'en') as language`);
+    returning o.id, o.kind, o.params, o.href, o.attempts, o.dedupe_key, u.email, u."emailUpdates" as wanted, coalesce(u.language, 'en') as language`);
   let sent = 0;
   for (const j of jobs) {
     try {
       const n = notice(j.kind, j.params, j.language);
-      await sendEmail({
+      if (j.wanted) await sendEmail({
         to: j.email, subject: n.title, body: n.body, key: `outbox-${j.id}`,
         action: { label: n.open, url: new URL(j.href, process.env.BETTER_AUTH_URL).href },
       });
       await withActor(SYSTEM, (q) => q`update outbox set status = 'SENT', sent_at = now(), last_error = null where id = ${j.id}`);
-      sent++;
+      if (j.wanted) sent++;
     } catch (e) {
       const dead = j.attempts >= MAX_ATTEMPTS;
       await withActor(SYSTEM, (q) => q`update outbox set status = ${dead ? "DEAD" : "PENDING"}, last_error = ${String((e as Error).message).slice(0, 300)},

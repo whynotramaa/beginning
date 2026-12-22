@@ -22,7 +22,7 @@ export async function notify(q: Q, to: string[], kind: string, params: Record<st
   for (const user of new Set(to)) {
     if (EMAILED.has(kind)) {
       const queued = await q`insert into outbox (dedupe_key, user_id, kind, params, href)
-        values (${`${key}:${user}`}, ${user}, ${kind}, ${params}, ${href}) on conflict (dedupe_key) do nothing returning id`;
+        select ${`${key}:${user}`}, id, ${kind}, ${params}, ${href} from "user" where id = ${user} on conflict (dedupe_key) do nothing returning id`;
       if (!queued.length) continue;
     }
     await q`insert into notifications (user_id, kind, params, href) values (${user}, ${kind}, ${params}, ${href})`;

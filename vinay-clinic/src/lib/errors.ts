@@ -1,5 +1,7 @@
-import { ZodError } from "zod";
 import { unstable_rethrow } from "next/navigation";
+import { ZodError } from "zod";
+import { neErrors } from "@/messages/ne-errors";
+import { i18n } from "./i18n";
 
 export class AppError extends Error {
   constructor(public code: string, message: string) { super(message); }
@@ -7,23 +9,29 @@ export class AppError extends Error {
 
 export type Result = { ok?: string; error?: string } | null;
 
-export function errorMessage(e: unknown): string {
-  if (e instanceof AppError) return e.message;
+function explain(e: unknown): { code: string; message: string } {
+  if (e instanceof AppError) return e;
   if (e instanceof ZodError) {
     const issue = e.issues[0];
-    return issue ? `${issue.path.join(" ") || "Form"}: ${issue.message}` : "Please check the form.";
+    const field = issue?.path.join(" ").replaceAll("_", " ");
+    return { code: "FORM", message: issue ? `Check ${field || "the form"}: ${issue.message}` : "Please check the form." };
   }
-  const code = (e as { code?: string })?.code;
-  if (code === "22P02" || code === "22007" || code === "22008") return "That link or value is not valid.";
+  if (["22P02", "22007", "22008"].includes((e as { code?: string })?.code ?? "")) return { code: "FORM", message: "That link or value is not valid." };
   console.error(e);
-  return "Something went wrong and nothing was saved. Please try again.";
+  return { code: "UNKNOWN", message: "Something went wrong and nothing was saved. Please try again." };
+}
+
+export async function errorMessage(e: unknown): Promise<string> {
+  const { code, message } = explain(e);
+  return ((await i18n()).lang === "ne" && neErrors[code]) || message;
 }
 
 export async function run(fn: () => Promise<string | void>): Promise<Result> {
   try {
-    return { ok: (await fn()) || "Saved" };
+    const done = await fn();
+    return { ok: done || ((await i18n()).lang === "ne" ? neErrors.SAVED! : "Saved") };
   } catch (e) {
     unstable_rethrow(e);
-    return { error: errorMessage(e) };
+    return { error: await errorMessage(e) };
   }
 }
