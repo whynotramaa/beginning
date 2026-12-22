@@ -580,7 +580,7 @@
       border-color 0.18s;
   }
   .card .slot {
-    background: var(--s2);
+    background: var(--field);
   }
   .slot:hover {
     border-color: var(--edge);
