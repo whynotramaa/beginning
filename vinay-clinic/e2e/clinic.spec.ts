@@ -147,7 +147,8 @@ test("queue, consultation, release and correction", async () => {
   await expect(doctor.getByText("The patient can read version 1")).toBeVisible();
   await patient.goto("/patient/records");
   await patient.getByRole("link", { name: /Weak digestion/ }).click();
-  await expect(patient.getByText("Triphala Churna").first()).toBeVisible();
+  await expect(patient).toHaveURL(/records\/.+/);
+  await expect(patient.getByText("Triphala Churna").filter({ visible: true })).toBeVisible();
   expect(await patient.content()).not.toContain("SECRET NOTE");
   await patient.goto("/patient/medicine");
   await patient.getByLabel("Taken", { exact: true }).check();

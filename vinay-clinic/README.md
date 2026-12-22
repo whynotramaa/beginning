@@ -26,6 +26,10 @@ npm run dev
 
 Without `RESEND_API_KEY`, development emails are written to the `.mail` folder instead of being sent.
 
+## Fonts
+
+The interface uses Instrument Sans, which is open source. The Tether design system is drawn in Haffer XH, a commercial typeface from Displaay, so its files are not in this repository. If your licence covers web use, save them as `public/fonts/haffer-400.woff2` and `public/fonts/haffer-500.woff2` and build again. The folder is ignored by git.
+
 ## Environment variables
 
 | Name                     | Where it comes from                                                                                                                   |
