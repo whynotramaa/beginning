@@ -4,7 +4,6 @@ import { withActor } from "@/lib/db";
 import { fmtDate, today } from "@/lib/format";
 import { fill, i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
-import { ServiceArt } from "@/ui/art";
 import { Badge, Card, Empty, Page } from "@/ui/core";
 
 export const metadata = { title: "Packages" };
@@ -15,7 +14,7 @@ export default async function Packages() {
   const items = await withActor(actor, (q) => memberships(q, active.id));
   return (
     <Page title={t.packages.title} lead={active.full_name}>
-      {!items.length && <Card><Empty art={<ServiceArt index={0} size={120} />} title={t.packages.none}>{t.packages.noneLead}</Empty></Card>}
+      {!items.length && <Card><Empty title={t.packages.none}>{t.packages.noneLead}</Empty></Card>}
       {items.map((m) => {
         const live = m.status === "ACTIVE" && m.ends_on > today();
         return (

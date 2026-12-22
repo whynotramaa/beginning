@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "runeicons-react";
 import { i18n } from "@/lib/i18n";
 import { clinicInfo } from "@/lib/public";
-import { SpeechArt } from "@/ui/art";
 import { Empty, Facts, Page } from "@/ui/core";
 
 export const metadata = { title: "Contact" };
@@ -16,7 +15,7 @@ export default async function Contact() {
   return (
     <Page title={t.contact.title}>
       <div className="card grid gap-6">
-        {facts.length ? <Facts items={facts} /> : <Empty art={<SpeechArt />} title={t.contact.pending} />}
+        {facts.length ? <Facts items={facts} /> : <Empty title={t.contact.pending} />}
         {map && <div><a className="btn" data-variant="soft" href={map} target="_blank" rel="noreferrer">{t.contact.directions}<ArrowUpRight size={18} /></a></div>}
       </div>
     </Page>

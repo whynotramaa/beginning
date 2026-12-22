@@ -5,7 +5,6 @@ import { withActor } from "@/lib/db";
 import { fmtDate } from "@/lib/format";
 import { i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
-import { ScrollArt } from "@/ui/art";
 import { Badge, ButtonLink, Card, Empty, Page } from "@/ui/core";
 
 export const metadata = { title: "Records" };
@@ -15,7 +14,7 @@ export default async function Records() {
   const records = await withActor(actor, (q) => releasedFor(q, { patientId: active.id }));
   return (
     <Page title={t.records.title} lead={active.full_name} action={<ButtonLink href="/patient/medicine">{t.records.schedule}</ButtonLink>}>
-      {!records.length ? <Card><Empty art={<ScrollArt />} title={t.records.none}>{t.records.noneLead}</Empty></Card> : (
+      {!records.length ? <Card><Empty title={t.records.none}>{t.records.noneLead}</Empty></Card> : (
         <ol className="relative grid gap-4 border-l border-line pl-6">
           {records.map((r, i) => (
             <li key={r.encounter_id} className="rise relative" style={{ "--i": i } as React.CSSProperties}>

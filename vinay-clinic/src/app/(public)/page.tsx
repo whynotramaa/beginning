@@ -1,15 +1,15 @@
 import { ArrowRight, ChevronDown } from "runeicons-react";
+import { brand } from "@/lib/brand";
 import type { Service } from "@/lib/clinic/booking";
 import { at, fmtTime, npr, today, weekday } from "@/lib/format";
 import { i18n } from "@/lib/i18n";
-import { clinicInfo } from "@/lib/public";
-import { CalendarArt, QueueArt, ScrollArt } from "@/ui/art";
+import { clinicInfo, nextTimes } from "@/lib/public";
 import { Badge, ButtonLink } from "@/ui/core";
-import { Hero } from "@/ui/hero";
+import { NextTimes } from "./next-times";
 import { ServiceCard } from "./service-card";
 
 export default async function Home() {
-  const [{ t, lang, pick }, info] = await Promise.all([i18n(), clinicInfo()]);
+  const [{ t, lang, pick }, info, times] = await Promise.all([i18n(), clinicInfo(), nextTimes()]);
   const day = today(), now = new Date();
   const span = (h: { opens: string; closes: string }) => `${fmtTime(at(day, h.opens), lang)} - ${fmtTime(at(day, h.closes), lang)}`;
   const isOpen = info.hours.some((h) => h.weekday === weekday(day) && at(day, h.opens) <= now && now < at(day, h.closes));
@@ -25,6 +25,7 @@ export default async function Home() {
     <div className="grid gap-16 sm:gap-24">
       <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div className="grid gap-5">
+          <p className="rise font-medium text-accent-text">{pick(brand.en, brand.ne)}</p>
           <h1 className="rise text-display">{t.home.title}</h1>
           <p className="rise max-w-lg text-heading text-ink2" style={{ "--i": 1 } as React.CSSProperties}>{t.home.lead}</p>
           <div className="rise mt-2 flex flex-wrap gap-3" style={{ "--i": 2 } as React.CSSProperties}>
@@ -32,7 +33,7 @@ export default async function Home() {
             <ButtonLink href="/services" size="lg">{t.home.second}</ButtonLink>
           </div>
         </div>
-        <Hero label={t.home.grind} />
+        <NextTimes times={times} />
       </section>
 
       <section>
@@ -40,7 +41,7 @@ export default async function Home() {
         <ol className="mt-6 grid gap-x-10 md:grid-cols-3">
           {t.home.steps.map(([title, text], i) => (
             <li key={title} className="grid content-start gap-2 border-t border-line py-5">
-              {[<CalendarArt key="a" size={88} />, <QueueArt key="b" size={88} />, <ScrollArt key="c" size={88} />][i]}<h3 className="mt-2 text-heading">{title}</h3><p className="text-ink2">{text}</p>
+              <span className="num text-title font-semibold text-accent-text" aria-hidden>{i + 1}</span><h3 className="text-heading">{title}</h3><p className="text-ink2">{text}</p>
             </li>
           ))}
         </ol>
@@ -48,7 +49,7 @@ export default async function Home() {
 
       {info.services.length > 0 && (
         <section><h2 className="text-title">{t.home.servicesTitle}</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">{info.services.slice(0, 4).map((s, i) => <ServiceCard key={s.id} service={s as Service} index={i} />)}</div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">{info.services.slice(0, 4).map((s) => <ServiceCard key={s.id} service={s as Service} />)}</div>
         </section>
       )}
 
@@ -64,7 +65,7 @@ export default async function Home() {
           <div className="mb-4 flex items-center justify-between"><h2 className="text-title">{t.home.hours}</h2><Badge tone={isOpen ? "good" : undefined}>{isOpen ? t.home.openNow : t.home.closedNow}</Badge></div>
           <dl className="card rows">
             {week.map((g) => (
-              <div key={g.from} className="flex justify-between gap-4"><dt>{dayName(g.from)}{g.to > g.from && ` - ${dayName(g.to)}`}</dt>
+              <div key={g.from} className="flex justify-between gap-4"><dt>{g.to - g.from === 6 ? t.home.everyDay : dayName(g.from)}{g.to - g.from < 6 && g.to > g.from && ` - ${dayName(g.to)}`}</dt>
                 <dd className="num text-right font-semibold">{g.spans.length ? g.spans.map((s) => <span key={s} className="block">{s}</span>) : t.home.closed}</dd></div>
             ))}
           </dl>

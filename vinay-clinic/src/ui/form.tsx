@@ -100,7 +100,7 @@ export function HoldSubmit({ children, hint, ...rest }: ComponentProps<typeof Bu
       onPointerDown={start} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} onContextMenu={(e) => e.preventDefault()}
       onKeyDown={(e) => { if (key(e)) { e.preventDefault(); start(); } }} onKeyUp={(e) => { if (key(e)) stop(); }}
       onClick={(e) => { if (e.detail > 0) e.preventDefault(); }} {...rest}>
-      <span>{held ? hint : children}</span>
+      <span className="swap"><span data-off={held || undefined}>{children}</span><span aria-hidden data-off={!held || undefined}>{hint}</span></span>
     </Button>
   );
 }

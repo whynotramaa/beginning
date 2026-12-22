@@ -41,9 +41,9 @@ export const Card = ({ title, action, children, className = "", ...rest }: Omit<
   </section>
 );
 
-export const Empty = ({ art, title, children, action }: { art?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) => (
+export const Empty = ({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) => (
   <div className="grid justify-items-center gap-2 px-4 py-8 text-center">
-    {art}<p className="text-heading font-head font-semibold">{title}</p>
+    <p className="text-heading font-head font-semibold">{title}</p>
     {children && <p className="max-w-sm text-ink2">{children}</p>}{action && <div className="mt-3">{action}</div>}
   </div>
 );

@@ -4,7 +4,6 @@ import { withActor } from "@/lib/db";
 import { addDays, at, fmtDate, fmtDateTime, npr, today } from "@/lib/format";
 import { fill, i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
-import { ServiceArt } from "@/ui/art";
 import { Card, Empty, Page } from "@/ui/core";
 
 export const metadata = { title: "Therapy" };
@@ -18,7 +17,7 @@ export default async function Therapy() {
   }));
   return (
     <Page title={t.therapy.title} lead={active.full_name}>
-      {!data.plans.length && <Card><Empty art={<ServiceArt index={2} size={120} />} title={t.therapy.none}>{t.therapy.noneLead}</Empty></Card>}
+      {!data.plans.length && <Card><Empty title={t.therapy.none}>{t.therapy.noneLead}</Empty></Card>}
       {data.plans.map((p) => {
         const next = data.next.filter((s) => s.plan_id === p.id && s.status === "SCHEDULED");
         const prepare = pick(p.preparation_en, p.preparation_ne);

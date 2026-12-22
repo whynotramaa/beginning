@@ -5,10 +5,10 @@ import { addDays, fmtTime, today } from "@/lib/format";
 import type { Messages } from "@/messages/en";
 import { Button } from "./core";
 
-type Props = { service: string; text: Messages["book"]; lang: string; days?: number; onPick?: (slot: string) => void };
+type Props = { service: string; text: Messages["book"]; lang: string; days?: number; initial?: string; onPick?: (slot: string) => void };
 
-export function SlotPicker({ service, text, lang, days = 30, onPick }: Props) {
-  const [day, setDay] = useState(today);
+export function SlotPicker({ service, text, lang, days = 30, initial, onPick }: Props) {
+  const [day, setDay] = useState(() => (initial && !Number.isNaN(Date.parse(initial)) && initial > new Date().toISOString() ? today(new Date(initial)) : today()));
   const [slots, setSlots] = useState<string[] | null>(null);
   const [error, setError] = useState("");
   const [slot, setSlot] = useState("");
@@ -20,7 +20,7 @@ export function SlotPicker({ service, text, lang, days = 30, onPick }: Props) {
     setError("");
     choose("");
     fetch(`/api/slots?${new URLSearchParams({ day, service })}`, { signal: request.signal })
-      .then(async (r) => { const body = await r.json(); if (r.ok) setSlots(body); else setError(body.error); })
+      .then(async (r) => { const body = await r.json(); if (!r.ok) return setError(body.error); setSlots(body); if (initial && body.includes(initial)) choose(initial); })
       .catch(() => { if (!request.signal.aborted) setError(text.offline); });
     return () => request.abort();
   }, [day, service]);

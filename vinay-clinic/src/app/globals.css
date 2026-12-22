@@ -138,9 +138,10 @@
   .day:active { transform: scale(.94); }
   .day[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
   .slot { height: 48px; border: 1px solid var(--line); border-radius: 16px; background: var(--s1); font-weight: 500; animation: rise .35s var(--out) backwards; animation-delay: calc(min(var(--i), 16) * 14ms); transition: background-color .18s, color .18s, transform .3s var(--pop), border-color .18s; }
+  .card .slot { background: var(--s2); }
   .slot:hover { border-color: var(--edge); }
   .slot:active { transform: scale(.95); }
-  .slot[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .slot[aria-pressed="true"], .card .slot[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 
   .table { width: 100%; border-collapse: collapse; }
   .table th { text-align: left; font-size: .8125rem; font-weight: 500; color: var(--ink3); padding: 0 12px 10px 0; white-space: nowrap; }
@@ -185,10 +186,9 @@
   .lift { transition: border-color .25s, transform .45s var(--out); }
   .lift:hover { border-color: var(--edge); transform: translateY(-3px); }
 
-  .leaf-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite alternate; }
-  .pestle { transform-box: view-box; transform-origin: 268px 190px; transition: rotate .5s var(--out); }
-  .pestle[data-grind] { animation: grind .9s ease-in-out; }
-  .crumb { transform-box: fill-box; animation: crumb .9s var(--out) forwards; }
+  .mark path { transform-box: fill-box; transform-origin: 50% 100%; transition: rotate .5s var(--pop); }
+  a:hover .mark path:nth-child(2) { rotate: -8deg; }
+  a:hover .mark path:nth-child(3) { rotate: 8deg; }
   .burst i { position: absolute; left: 50%; top: 50%; width: 10px; height: 16px; border-radius: 0 100% 0 100%; background: var(--leaf); animation: burst .9s var(--out) forwards; }
 }
 
@@ -197,9 +197,6 @@
 @keyframes toast { from { opacity: 0; transform: translateY(24px) scale(.94); } }
 @keyframes ring { to { inset: -12px; opacity: 0; } }
 @keyframes sheen { to { background-position: -240% 0; } }
-@keyframes sway { from { rotate: -3deg; } to { rotate: 4deg; } }
-@keyframes grind { 20% { rotate: -9deg; translate: -4px 6px; } 40% { rotate: 7deg; translate: 3px 9px; } 60% { rotate: -7deg; translate: -3px 9px; } 80% { rotate: 5deg; translate: 2px 5px; } }
-@keyframes crumb { from { opacity: 1; } to { opacity: 0; translate: var(--x) var(--y); rotate: 220deg; } }
 @keyframes burst { from { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-6px) scale(.4); } 60% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-64px) scale(1); } }
 
 ::view-transition-old(root) { animation: .12s ease both fade-out; }

@@ -1,7 +1,6 @@
 import { Moon, Sun, Sunrise, Sunset, Clock } from "runeicons-react";
 import { SLOTS, type Dose } from "@/lib/clinic/adherence";
 import type { Messages } from "@/messages/en";
-import { JarArt } from "@/ui/art";
 import { Empty } from "@/ui/core";
 import { doseText, mealText } from "@/ui/medicine";
 import { DoseCheck } from "./dose-check";
@@ -9,7 +8,7 @@ import { DoseCheck } from "./dose-check";
 const ICONS = { morning: Sunrise, noon: Sun, evening: Sunset, night: Moon, other: Clock };
 
 export function DoseList({ doses, patientId, t, compact }: { doses: Dose[]; patientId: string; t: Messages; compact?: boolean }) {
-  if (!doses.length) return <Empty art={<JarArt size={84} />} title={t.medicine.none}>{t.medicine.noneLead}</Empty>;
+  if (!doses.length) return <Empty title={t.medicine.none}>{t.medicine.noneLead}</Empty>;
   const left = doses.filter((d) => d.taken === null).length;
   return (
     <div className="grid gap-5">

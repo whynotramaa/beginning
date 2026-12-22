@@ -21,8 +21,8 @@ function Choices({ name, legend, items, value, onChange }: { name: string; legen
   );
 }
 
-export function Booking({ people, services, patient, service, visit, days, text, lang }: {
-  people: Choice[]; services: Choice[]; patient: string; service: string; visit?: string; days: number; text: Messages["book"]; lang: string;
+export function Booking({ people, services, patient, service, visit, initialSlot, days, text, lang }: {
+  people: Choice[]; services: Choice[]; patient: string; service: string; visit?: string; initialSlot?: string; days: number; text: Messages["book"]; lang: string;
 }) {
   const [who, setWho] = useState(patient);
   const [what, setWhat] = useState(service);
@@ -36,7 +36,7 @@ export function Booking({ people, services, patient, service, visit, days, text,
           <Choices name="service" legend={text.service} items={services} value={what} onChange={setWhat} />
         </>
       )}
-      <SlotPicker service={what} text={text} lang={lang} days={days} onPick={setSlot} />
+      <SlotPicker service={what} text={text} lang={lang} days={days} initial={initialSlot} onPick={setSlot} />
       {!visit && <Area label={text.reason} hint={text.reasonHint} name="reason" maxLength={500} />}
       <div className="sticky bottom-24 z-20 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-s1 p-3 pl-5 md:bottom-4">
         <p className="min-w-0"><span className="block text-label text-ink3">{people.find((p) => p.id === who)?.name}</span><span key={slot} className="rise block font-semibold">{slot ? fmtDateTime(slot, lang) : text.pick}</span></p>

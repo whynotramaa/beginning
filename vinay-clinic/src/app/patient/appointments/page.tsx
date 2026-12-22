@@ -5,7 +5,6 @@ import { withActor } from "@/lib/db";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
-import { QueueArt } from "@/ui/art";
 import { Badge, ButtonLink, Card, Empty, Page, type Tone } from "@/ui/core";
 
 export const metadata = { title: "Visits" };
@@ -22,7 +21,7 @@ export default async function Visits() {
       <Badge tone={TONES[v.status]}>{t.visits.status[v.status as "BOOKED"]}</Badge><span className="text-ink3 transition-transform group-hover:translate-x-1"><ChevronRight size={20} /></span></Link></li>))}</ul>;
   return (
     <Page title={t.visits.title} lead={active.full_name} action={<ButtonLink href="/patient/book" variant="primary">{t.patient.tabs.book}</ButtonLink>}>
-      {!visits.length && <Card><Empty art={<QueueArt />} title={t.visits.none}>{t.visits.noneLead}</Empty></Card>}
+      {!visits.length && <Card><Empty title={t.visits.none}>{t.visits.noneLead}</Empty></Card>}
       {open.length > 0 && <Card title={t.visits.upcoming}>{list(open)}</Card>}
       {past.length > 0 && <Card title={t.visits.past}>{list(past)}</Card>}
     </Page>

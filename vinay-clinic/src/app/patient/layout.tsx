@@ -3,6 +3,7 @@ import { Calendar, CalendarFill, CircleUser, FileText, FileTextFill, Folder, Gif
 import { withActor } from "@/lib/db";
 import { i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
+import { TherapyIcon } from "@/ui/art";
 import { Brand } from "@/ui/brand";
 import { Avatar } from "@/ui/core";
 import { Menu, NavLink } from "@/ui/interactive";
@@ -48,5 +49,3 @@ export default async function PatientLayout({ children }: { children: ReactNode 
     </div>
   );
 }
-
-const TherapyIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M12 3c4 5 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 3-7 7-12Z" /></svg>;

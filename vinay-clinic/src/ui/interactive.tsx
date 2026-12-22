@@ -88,7 +88,7 @@ export function Live({ every }: { every: number }) {
   return null;
 }
 
-export const PrintButton = ({ children }: { children: ReactNode }) => <Button variant="primary" onClick={() => print()}>{children}</Button>;
+export const PrintButton = (props: ComponentProps<typeof Button>) => <Button variant="primary" onClick={() => print()} {...props} />;
 
 export function Burst() {
   return <span className="burst pointer-events-none absolute inset-0" aria-hidden>{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ "--a": `${i * 36}deg` } as React.CSSProperties} />)}</span>;

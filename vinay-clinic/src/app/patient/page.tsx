@@ -7,7 +7,6 @@ import { withActor } from "@/lib/db";
 import { fmtDate, fmtTime, today } from "@/lib/format";
 import { i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
-import { QueueArt } from "@/ui/art";
 import { Badge, ButtonLink, Card, Empty } from "@/ui/core";
 import { Live } from "@/ui/interactive";
 import { DoseList } from "./dose-list";
@@ -36,7 +35,7 @@ export default async function PatientHome() {
               <div><p className="num text-title font-semibold">{fmtTime(data.visit.starts_at, lang)}</p><p className="text-ink2">{fmtDate(data.visit.starts_at, lang)} · {pick(data.visit.name_en, data.visit.name_ne)}</p></div>
               <div><ButtonLink href={`/patient/appointments/${data.visit.id}`}>{t.visits.intake}<span className="nudge"><ArrowRight size={18} /></span></ButtonLink></div>
             </div>
-          ) : <Empty art={<QueueArt size={84} />} title={t.patient.noVisit} action={<ButtonLink href="/patient/book" variant={token ? "soft" : "primary"}>{t.patient.tabs.book}</ButtonLink>}>{t.patient.noVisitLead}</Empty>}
+          ) : <Empty title={t.patient.noVisit} action={<ButtonLink href="/patient/book" variant={token ? "soft" : "primary"}>{t.patient.tabs.book}</ButtonLink>}>{t.patient.noVisitLead}</Empty>}
         </Card>
         <Card title={t.patient.today} action={<ButtonLink size="sm" variant="ghost" href="/patient/medicine">{t.patient.seeAll}</ButtonLink>}>
           <DoseList doses={data.doses} patientId={active.id} t={t} compact />

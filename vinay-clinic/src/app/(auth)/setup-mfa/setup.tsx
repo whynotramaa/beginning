@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { CopyButton } from "@/ui/interactive";
+import { RecoveryList } from "@/ui/recovery-list";
 import { AuthForm, Password, authError, text, type AuthText } from "../auth-form";
 import { CodeInput } from "../code-input";
 
@@ -29,9 +29,7 @@ export function MfaSetup({ t }: { t: AuthText }) {
         <div className="grid min-w-40 flex-1 gap-2"><p className="text-ink2">Scan this with an authenticator app, or type the key:</p><code className="break-all text-label">{setup.secret}</code></div>
       </div>
       <div className="card grid gap-3">
-        <p className="font-semibold">Recovery codes</p><p className="text-ink2">Each works once if you lose your phone. Keep them somewhere safe. They are not shown again.</p>
-        <ul className="grid grid-cols-2 gap-1 font-mono text-label">{setup.codes.map((c) => <li key={c}>{c}</li>)}</ul>
-        <CopyButton text={setup.codes.join("\n")} label="Copy codes" copied="Copied" />
+        <p className="font-semibold">Recovery codes</p><RecoveryList codes={setup.codes} />
       </div>
       <AuthForm label="Turn on and open workspace" submit={async (data) => {
         const { error } = await authClient.twoFactor.verifyTotp({ code: text(data, "code") });
