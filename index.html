@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Night Campus</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden>
+  <canvas id="compass" width="840" height="48"></canvas>
+  <div id="left"><span id="count">12</span><small>drones left</small></div>
+  <canvas id="mini" width="180" height="180"></canvas>
+  <div id="feed" aria-live="polite"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmark"></div><div id="dir"></div><div id="scope"></div><div id="dot"></div>
+  <div id="prompt"></div>
+  <div id="vitals"><div id="ammo"><b id="mag">30</b><span id="res">180</span></div><div id="wep"><span id="wname"></span><span id="mode"></span><span id="stance"></span></div><div id="hp"><i></i></div><div id="kits"></div></div>
+  <div id="speed" hidden><b id="kmh">0</b><small>km/h</small><span id="gear">1</span></div>
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <button data-k="Fire" class="big">Fire</button><button data-k="Ads">Scope</button><button data-k="KeyR">Reload</button><button data-k="Space">Jump</button><button data-k="KeyC">Crouch</button><button data-k="KeyF">Use</button><button data-k="Next">Swap</button><button data-k="KeyH">Heal</button>
+  </div>
+</div>
+<div id="menu">
+  <div class="panel">
+    <h1>Night Campus</h1>
+    <p id="msg">Clear 12 armed drones from the campus. Follow the lamp road to the main gate. A motorcycle is parked beside you.</p>
+    <dl id="keys">
+      <dt>W A S D</dt><dd>Move, or ride</dd><dt>Shift</dt><dd>Sprint</dd><dt>Left click</dt><dd>Fire</dd><dt>Right click</dt><dd>Tap to scope, hold to shoulder</dd><dt>C / Z</dt><dd>Crouch / prone</dd><dt>Space</dt><dd>Jump, or rear skid</dd><dt>Q / E</dt><dd>Lean</dd><dt>R / B</dt><dd>Reload / fire mode</dd><dt>1 2</dt><dd>Rifle, marksman rifle</dd><dt>F</dt><dd>Ride, open gate, take supplies</dd><dt>H</dt><dd>Use first aid</dd><dt>V / Alt</dt><dd>First person / free look</dd><dt>L / T</dt><dd>Torch / time of day</dd>
+    </dl>
+    <button id="go" disabled>Loading</button>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
