@@ -18,7 +18,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
   return (
     <Page title="Audit log" lead="Who did what, and when. Entries cannot be changed.">
       <Card className="overflow-x-auto">
-        <table className="table">
+        <table className="data-table">
           <thead>
             <tr>
               <th>When</th>

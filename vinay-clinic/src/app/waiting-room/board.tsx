@@ -29,7 +29,7 @@ export function Board({ initial, text, lang }: { initial: State; text: Messages[
     return () => clearTimeout(timer);
   }, []);
   return (
-    <main className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+    <main className="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:grid-rows-[1fr_auto]">
       <section className="card grid place-content-center justify-items-center gap-6 text-center" aria-live="polite">
         <h1 className="text-title text-ink2">{board.called ? text.title : text.empty}</h1>
         {board.called && (

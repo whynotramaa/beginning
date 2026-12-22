@@ -5,17 +5,3 @@ export const Mark = ({ size = 40 }: { size?: number }) => (
     <path d="M25.5 24.5c-1-6.5 3-11.5 10-12 .6 7-3.5 11.7-10 12Z" fill="var(--leaf)" />
   </svg>
 );
-
-export const TherapyIcon = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinejoin="round"
-  >
-    <path d="M12 3c4 5 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 3-7 7-12Z" />
-  </svg>
-);

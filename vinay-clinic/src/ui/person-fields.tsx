@@ -2,7 +2,7 @@ import type { Patient } from "@/lib/clinic/patients";
 import type { Messages } from "@/messages/en";
 import { Area, Field, Select } from "./form";
 
-export function PersonFields({ t, value, name }: { t: Messages["person"]; value?: Patient; name?: string }) {
+export function PersonFields({ t, value }: { t: Messages["person"]; value?: Partial<Patient> }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2">
       <Field
@@ -12,7 +12,7 @@ export function PersonFields({ t, value, name }: { t: Messages["person"]; value?
         required
         minLength={2}
         maxLength={120}
-        defaultValue={value?.full_name ?? name}
+        defaultValue={value?.full_name}
       />
       <Field
         label={t.dob}

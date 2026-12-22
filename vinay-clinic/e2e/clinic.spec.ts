@@ -33,6 +33,7 @@ test("a patient registers, confirms email and signs in by phone", async () => {
   await expect(patient.getByRole("heading", { name: "Check your email" })).toBeVisible();
   await patient.goto(await mailLink(EMAIL, "Confirm"));
   await expect(patient).toHaveURL(/welcome/);
+  await expect(patient.getByLabel("Phone")).toHaveValue(/9812345678/);
   await patient.getByLabel("I agree").check();
   await patient.getByRole("button", { name: "Continue" }).click();
   await expect(patient.getByRole("heading", { name: /Sita/ })).toBeVisible();
@@ -202,7 +203,7 @@ test("messages follow the doctor's hours", async () => {
   await patient.reload();
   await patient.getByLabel("Write a message").fill("Can I take it with milk?");
   await patient.getByRole("button", { name: "Send" }).click();
-  await expect(patient.getByText("Can I take it with milk?")).toBeVisible();
+  await expect(patient.getByRole("listitem").filter({ hasText: "Can I take it with milk?" })).toBeVisible();
   await doctor.goto("/doctor/messages");
   await doctor.getByRole("link", { name: /Sita/ }).click();
   await doctor.getByLabel("Write a reply").fill("Warm water is better.");

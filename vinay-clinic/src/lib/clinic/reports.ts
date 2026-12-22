@@ -3,7 +3,6 @@ import { AppError } from "../errors";
 import { addDays, at, today, weekday } from "../format";
 import { assertAdmin } from "./common";
 
-export const RANGES = ["today", "week", "month", "custom"] as const;
 const isDay = (d?: string) => Boolean(d && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)));
 
 export function range(kind: string, from?: string, to?: string): { from: string; to: string } {

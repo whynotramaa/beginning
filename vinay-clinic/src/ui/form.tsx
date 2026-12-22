@@ -114,7 +114,12 @@ export function Submit({ children, disabled, ...rest }: ComponentProps<typeof Bu
   );
 }
 
-export function HoldSubmit({ children, hint, ...rest }: ComponentProps<typeof Button> & { hint: string }) {
+export function HoldSubmit({
+  children,
+  hint,
+  variant = "danger",
+  ...rest
+}: ComponentProps<typeof Button> & { hint: string }) {
   const { pending } = useContext(FormContext);
   const [held, setHeld] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -138,7 +143,7 @@ export function HoldSubmit({ children, hint, ...rest }: ComponentProps<typeof Bu
     <Button
       ref={button}
       type="submit"
-      variant="danger"
+      variant={variant}
       className="hold"
       data-held={held || undefined}
       disabled={pending}
@@ -175,7 +180,7 @@ export function HoldSubmit({ children, hint, ...rest }: ComponentProps<typeof Bu
 
 type Shared = { label: ReactNode; hint?: ReactNode; wide?: boolean };
 const Wrap = ({ id, label, hint, wide, children }: Shared & { id: string; children: ReactNode }) => (
-  <div className={`field ${wide ? "sm:col-span-full" : ""}`}>
+  <div className={`field ${wide ? "col-span-full" : ""}`}>
     <label htmlFor={id}>{label}</label>
     {children}
     {hint && (

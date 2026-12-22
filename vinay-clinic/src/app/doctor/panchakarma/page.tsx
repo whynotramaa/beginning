@@ -154,7 +154,7 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
                     )}
                     <ActionForm action={changeSession}>
                       <Hidden id={s.id} to="CANCELLED" />
-                      <HoldSubmit size="sm" hint="Hold to cancel">
+                      <HoldSubmit variant="ghost" size="sm" hint="Hold to cancel">
                         Cancel
                       </HoldSubmit>
                     </ActionForm>

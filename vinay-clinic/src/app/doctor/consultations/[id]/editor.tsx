@@ -15,6 +15,16 @@ export type Template = {
   body_en: string;
   body_ne: string;
 };
+const SECTIONS = [
+  ["complaint", "Complaint"],
+  ["vitals", "Vitals"],
+  ["ayurveda", "Ayurvedic assessment"],
+  ["diagnosis", "Diagnosis"],
+  ["prescription", "Prescription"],
+  ["shared", "For the patient"],
+  ["follow-up", "Follow-up"],
+  ["private", "Private notes"],
+] as const;
 type Props = {
   id: string;
   version: number;
@@ -166,7 +176,7 @@ export function Editor(props: Props) {
   return (
     <div className="grid items-start gap-4 xl:grid-cols-[1fr_320px]">
       <div className="grid min-w-0 gap-4">
-        <Card title="Complaint and symptoms">
+        <Card id="complaint" title="Complaint and symptoms">
           <div className="grid gap-5 sm:grid-cols-2">
             <Area label="Chief complaint" {...bind("complaint")} />
             <Area wide={false} label="Symptoms" {...bind("symptoms")} />
@@ -174,7 +184,7 @@ export function Editor(props: Props) {
             <Field label="How long" maxLength={200} {...bind("duration")} />
           </div>
         </Card>
-        <Card title="Vitals">
+        <Card id="vitals" title="Vitals">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {VITALS.map(([k, label]) => (
               <Field
@@ -191,8 +201,8 @@ export function Editor(props: Props) {
             ))}
           </div>
         </Card>
-        <Card title="Ayurvedic assessment">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <Card id="ayurveda" title="Ayurvedic assessment">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2">
             {AYURVEDA.map(([k, label]) => (
               <Field
                 key={k}
@@ -209,7 +219,7 @@ export function Editor(props: Props) {
             />
           </div>
         </Card>
-        <Card title="Diagnosis">
+        <Card id="diagnosis" title="Diagnosis">
           <div className="grid gap-5 sm:grid-cols-2">
             <Area label="Examination findings" {...bind("findings")} />
             <Area wide={false} label="Provisional diagnosis" maxLength={1000} {...bind("provisional")} />
@@ -218,6 +228,7 @@ export function Editor(props: Props) {
           </div>
         </Card>
         <Card
+          id="prescription"
           title="Prescription"
           action={
             lastItems.length > 0 &&
@@ -236,7 +247,11 @@ export function Editor(props: Props) {
             onAdd={() => edit({ items: [...c.items, emptyItem()] })}
           />
         </Card>
-        <Card title="What the patient will read" action={<Badge tone="accent">Shared after you confirm</Badge>}>
+        <Card
+          id="shared"
+          title="What the patient will read"
+          action={<Badge tone="accent">Shared after you confirm</Badge>}
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <Area wide={false} label="Symptoms, in simple words" {...share("symptoms")} />
             <Area wide={false} label="Assessment, in simple words" {...share("assessment")} />
@@ -246,7 +261,7 @@ export function Editor(props: Props) {
             <Area wide={false} label="Daily life advice" {...share("lifestyle")} />
           </div>
         </Card>
-        <Card title="Follow-up">
+        <Card id="follow-up" title="Follow-up">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field
               label="See again on"
@@ -268,7 +283,7 @@ export function Editor(props: Props) {
             />
           </div>
         </Card>
-        <Card title="Private notes" action={<Badge>Never shared</Badge>}>
+        <Card id="private" title="Private notes" action={<Badge>Never shared</Badge>}>
           <div className="grid gap-4">
             {insert("note", (t) => editNotes(join(notes, t)))}
             <Area
@@ -307,6 +322,13 @@ export function Editor(props: Props) {
             </ActionForm>
           </div>
         </Card>
+        <nav className="card grid gap-1 max-xl:hidden" aria-label="Sections">
+          {SECTIONS.map(([target, label]) => (
+            <a key={target} href={`#${target}`} className="nav-item">
+              {label}
+            </a>
+          ))}
+        </nav>
         {aside}
       </aside>
     </div>

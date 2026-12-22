@@ -145,7 +145,9 @@ export function QueueList({ queue, busy }: { queue: Entry[]; busy: boolean }) {
           {["WAITING", "SKIPPED"].includes(e.status) && (
             <ActionForm action={moveEntry}>
               <Hidden entry={e.id} to="cancel" />
-              <HoldSubmit hint="Hold to remove">Remove</HoldSubmit>
+              <HoldSubmit variant="ghost" size="sm" hint="Hold to remove">
+                Remove
+              </HoldSubmit>
             </ActionForm>
           )}
           {e.status === "COMPLETED" && e.encounter_id && (

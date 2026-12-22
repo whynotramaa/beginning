@@ -6,6 +6,7 @@ import {
   AlarmClock,
   BookBookmark,
   Gift,
+  Hand,
   History,
   Inbox,
   LayoutGrid,
@@ -18,7 +19,6 @@ import {
   Users,
 } from "runeicons-react";
 import type { Flags } from "@/lib/clinic/features";
-import { TherapyIcon } from "@/ui/art";
 import { NavLink } from "@/ui/interactive";
 
 type Item = [href: string, label: string, icon: ReactNode, count?: number];
@@ -64,7 +64,7 @@ export function DoctorNav({
       [
         ["/doctor/billing", "Billing", <Receipt key="i" size={20} />],
         features.pharmacy && ["/doctor/pharmacy", "Pharmacy", <Archive key="i" size={20} />],
-        features.panchakarma && ["/doctor/panchakarma", "Panchakarma", <TherapyIcon key="i" />],
+        features.panchakarma && ["/doctor/panchakarma", "Panchakarma", <Hand key="i" size={20} />],
         features.memberships && ["/doctor/packages", "Packages", <Gift key="i" size={20} />],
       ],
     ],
@@ -79,10 +79,10 @@ export function DoctorNav({
     ],
   ];
   return (
-    <nav className="grid gap-4" aria-label="Workspace">
+    <nav className="grid gap-3" aria-label="Workspace">
       {groups.map(([title, items]) => (
         <div key={title}>
-          <p className="mb-1 px-3 text-label text-ink3">{title}</p>
+          <p className="px-3 text-label text-ink3">{title}</p>
           {items
             .filter((i) => i !== false)
             .map(([href, label, icon, count]) => (

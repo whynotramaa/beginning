@@ -84,7 +84,6 @@ export const chartSchema = z.object({
     .prefault({}),
 });
 export type Chart = z.infer<typeof chartSchema>;
-export const emptyChart = () => chartSchema.parse({});
 export const emptyItem = () => itemSchema.parse({});
 
 export function finalizeProblems(c: Chart): string[] {

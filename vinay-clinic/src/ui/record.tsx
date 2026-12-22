@@ -73,7 +73,7 @@ export function RecordSheet({
       {c.items.length > 0 && (
         <section>
           <h2 className="mb-3 text-heading">{t.records.medicines}</h2>
-          <table className="table hidden sm:table print:table">
+          <table className="data-table hidden sm:table print:table">
             <thead>
               <tr>
                 <th>{m.name}</th>

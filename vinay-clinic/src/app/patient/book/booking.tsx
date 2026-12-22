@@ -92,15 +92,17 @@ export function Booking({
       )}
       <SlotPicker service={what} text={text} lang={lang} days={days} initial={initialSlot} onPick={setSlot} />
       {!visit && <Area label={text.reason} hint={text.reasonHint} name="reason" maxLength={500} />}
-      <div className="sticky bottom-24 z-20 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-s1 p-3 pl-5 md:bottom-4">
-        <p className="min-w-0">
-          <span className="block text-label text-ink3">{people.find((p) => p.id === who)?.name}</span>
-          <span key={slot} className="rise block font-semibold">
-            {slot ? fmtDateTime(slot, lang) : text.pick}
-          </span>
-        </p>
-        <Submit disabled={!slot}>{visit ? text.moveConfirm : text.confirm}</Submit>
-      </div>
+      {slot && (
+        <div className="rise sticky bottom-24 z-20 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-s1 p-3 pl-5 md:bottom-4">
+          <p className="min-w-0">
+            <span className="block text-label text-ink3">{people.find((p) => p.id === who)?.name}</span>
+            <span key={slot} className="rise block font-semibold">
+              {fmtDateTime(slot, lang)}
+            </span>
+          </p>
+          <Submit>{visit ? text.moveConfirm : text.confirm}</Submit>
+        </div>
+      )}
     </ActionForm>
   );
 }

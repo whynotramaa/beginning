@@ -7,7 +7,7 @@ import { Button, Empty } from "@/ui/core";
 import { Field, Select } from "@/ui/form";
 
 export type Catalog = { name: string; formulation: string; strength: string; unit: string };
-const MEAL_LABEL = { ...en.medicine, not_specified: "Not specified", other: "Other, see instructions" };
+const MEAL_LABEL = { ...en.medicine, not_specified: "Not set", other: "Other, see instructions" };
 
 export function Medicines({
   items,

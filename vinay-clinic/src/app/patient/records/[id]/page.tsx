@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Printer } from "runeicons-react";
 import { z } from "zod";
+import { audit } from "@/lib/clinic/common";
 import { releasedFor } from "@/lib/clinic/encounters";
 import { withActor } from "@/lib/db";
 import { i18n } from "@/lib/i18n";
@@ -20,7 +21,11 @@ export default async function Record({ params }: { params: Promise<{ id: string 
     params,
   ]);
   if (!z.uuid().safeParse(id).success) notFound();
-  const [record] = await withActor(actor, (q) => releasedFor(q, { encounterId: id }));
+  const record = await withActor(actor, async (q) => {
+    const [found] = await releasedFor(q, { encounterId: id });
+    if (found) await audit(q, actor, "record.view", "encounter", id);
+    return found;
+  });
   if (!record) notFound();
   return (
     <div className="grid gap-4">

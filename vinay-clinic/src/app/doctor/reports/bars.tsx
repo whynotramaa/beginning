@@ -10,9 +10,9 @@ export function Bars({ days }: { days: { day: string; patients: number }[] }) {
         aria-label={`Patients per day. Highest ${max}, total ${days.reduce((s, d) => s + d.patients, 0)}.`}
       >
         {days.map((d, i) => (
-          <div key={d.day} className="group relative flex h-full flex-1 items-end">
+          <div key={d.day} className="group relative flex h-full flex-1 items-end justify-center">
             <span
-              className="rise w-full rounded-t-[4px] bg-accent transition-opacity group-hover:opacity-70"
+              className="rise w-full max-w-10 rounded-t-[4px] bg-accent transition-opacity group-hover:opacity-70"
               style={{ height: `${(d.patients / max) * 100}%`, "--i": Math.min(i, 20) } as React.CSSProperties}
             />
             <span className="pointer-events-none absolute bottom-full left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-control bg-ink px-3 py-1 text-label text-canvas group-hover:block">

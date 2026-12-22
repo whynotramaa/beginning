@@ -22,7 +22,7 @@ export default async function Welcome() {
         <p className="mt-1 text-ink2">{t.welcome.lead}</p>
       </div>
       <ActionForm action={createSelf} quiet className="grid gap-5">
-        <PersonFields t={t.person} name={s.user.name} />
+        <PersonFields t={t.person} value={{ full_name: s.user.name, phone: s.user.phone ?? null }} />
         <Tick
           name="consent"
           required

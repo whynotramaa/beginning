@@ -1,26 +1,22 @@
 import type { ReactNode } from "react";
 import {
   Calendar,
-  CalendarFill,
   CircleUser,
   FileText,
-  FileTextFill,
   Folder,
   Gift,
-  Heart,
+  Clock,
+  Hand,
   House,
-  HouseFill,
   Inbox,
   Menu as MenuIcon,
   MessageCircle,
-  MessageCircleFill,
   Receipt,
   Users,
 } from "runeicons-react";
 import { withActor } from "@/lib/db";
 import { i18n } from "@/lib/i18n";
 import { requirePatient } from "@/lib/session";
-import { TherapyIcon } from "@/ui/art";
 import { Brand } from "@/ui/brand";
 import { Avatar } from "@/ui/core";
 import { Menu, NavLink } from "@/ui/interactive";
@@ -38,26 +34,24 @@ export default async function PatientLayout({ children }: { children: ReactNode 
   );
   const m = t.patient.menu;
   const tabs = [
-    { href: "/patient", label: t.patient.tabs.home, icon: <House size={22} />, on: <HouseFill size={22} /> },
+    { href: "/patient", label: t.patient.tabs.home, icon: <House size={22} /> },
     {
       href: "/patient/records",
       label: t.patient.tabs.records,
       icon: <FileText size={22} />,
-      on: <FileTextFill size={22} />,
     },
-    { href: "/patient/book", label: t.patient.tabs.book, icon: <Calendar size={22} />, on: <CalendarFill size={22} /> },
+    { href: "/patient/book", label: t.patient.tabs.book, icon: <Calendar size={22} /> },
     {
       href: "/patient/ask",
       label: t.patient.tabs.ask,
       icon: <MessageCircle size={22} />,
-      on: <MessageCircleFill size={22} />,
     },
   ];
   const more = [
-    ["/patient/appointments", m.appointments, <Heart key="i" size={20} />],
+    ["/patient/appointments", m.appointments, <Clock key="i" size={20} />],
     ["/patient/family", m.family, <Users key="i" size={20} />],
     ["/patient/billing", m.billing, <Receipt key="i" size={20} />],
-    features.panchakarma && ["/patient/therapy", m.therapy, <TherapyIcon key="i" />],
+    features.panchakarma && ["/patient/therapy", m.therapy, <Hand key="i" size={20} />],
     features.memberships && ["/patient/packages", m.packages, <Gift key="i" size={20} />],
     features.documents && ["/patient/documents", m.documents, <Folder key="i" size={20} />],
     ["/patient/account", m.account, <CircleUser key="i" size={20} />],

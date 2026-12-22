@@ -66,7 +66,7 @@ export function InvoiceSheet({
           ...(i.void_reason ? [[b.state.VOID, i.void_reason] as [string, string]] : []),
         ]}
       />
-      <table className="table">
+      <table className="data-table">
         <thead>
           <tr>
             <th>{b.item}</th>

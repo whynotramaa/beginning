@@ -5,6 +5,7 @@ import { z } from "zod";
 import { doseHistory } from "@/lib/clinic/adherence";
 import { listInvoices } from "@/lib/clinic/billing";
 import { listAppointments, type Service } from "@/lib/clinic/booking";
+import { audit } from "@/lib/clinic/common";
 import { documents } from "@/lib/clinic/documents";
 import { memberships, packages } from "@/lib/clinic/memberships";
 import { plans, type Therapy } from "@/lib/clinic/panchakarma";
@@ -68,6 +69,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
     therapies: features.panchakarma ? await q<Therapy>`select * from therapies where active order by name` : [],
     members: features.memberships ? await memberships(q, id) : [],
     packages: features.memberships ? (await packages(q)).filter((p) => p.active) : [],
+    viewed: await audit(q, actor, "patient.view", "patient", id),
   }));
   if (!d.patient) notFound();
   const p = d.patient,
