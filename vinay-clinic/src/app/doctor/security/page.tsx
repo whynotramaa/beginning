@@ -12,7 +12,7 @@ export default async function Security() {
   const { user } = await requireStaff();
   return (
     <Page title="Security">
-      <Alert tone="good" icon={<ShieldCheck size={20} />} title="Two-step sign-in is on">
+      <Alert tone="good" icon={<ShieldCheck size={18} />} title="Two-step sign-in is on">
         You are signed out after 12 hours.
       </Alert>
       <Card title="Your sign-in">

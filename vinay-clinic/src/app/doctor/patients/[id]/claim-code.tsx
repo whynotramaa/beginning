@@ -13,7 +13,7 @@ export function ClaimCode({ patient }: { patient: string }) {
       <Hidden id={patient} />
       {state?.ok ? (
         <>
-          <output className="num rise text-title font-semibold tracking-wider">{state.ok}</output>
+          <output className="num rise text-title font-medium tracking-wider">{state.ok}</output>
           <CopyButton text={state.ok} label="Copy" copied="Copied" />
         </>
       ) : (

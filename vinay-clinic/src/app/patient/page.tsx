@@ -36,7 +36,7 @@ export default async function PatientHome() {
   return (
     <div className="grid gap-4">
       <Live every={token ? 8000 : 60_000} />
-      <h1 className="py-2 text-title">
+      <h1 className="mb-2 text-title">
         {greeting}, {active.full_name.split(" ")[0]}
       </h1>
       {token && <TokenCard token={token} t={t} lang={lang} />}
@@ -45,7 +45,7 @@ export default async function PatientHome() {
           {data.visit ? (
             <div className="grid gap-4">
               <div>
-                <p className="num text-title font-semibold">{fmtTime(data.visit.starts_at, lang)}</p>
+                <p className="num text-title font-medium">{fmtTime(data.visit.starts_at, lang)}</p>
                 <p className="text-ink2">
                   {fmtDate(data.visit.starts_at, lang)} · {pick(data.visit.name_en, data.visit.name_ne)}
                 </p>
@@ -54,7 +54,7 @@ export default async function PatientHome() {
                 <ButtonLink href={`/patient/appointments/${data.visit.id}`}>
                   {t.visits.intake}
                   <span className="nudge">
-                    <ArrowRight size={18} />
+                    <ArrowRight size={16} />
                   </span>
                 </ButtonLink>
               </div>
@@ -84,11 +84,11 @@ export default async function PatientHome() {
         </Card>
         {data.followUp && (
           <Card title={t.patient.followUp}>
-            <p className="num text-title font-semibold">{fmtDate(data.followUp.due_on, lang)}</p>
+            <p className="num text-title font-medium">{fmtDate(data.followUp.due_on, lang)}</p>
             <p className="text-ink2">{data.followUp.note || t.patient.followUpLead}</p>
             {data.followUp.due_on < today() && (
               <p className="mt-2 flex gap-2 text-warn">
-                <CircleAlert size={20} />
+                <CircleAlert size={18} />
                 {t.patient.followUpLead}
               </p>
             )}
@@ -101,7 +101,7 @@ export default async function PatientHome() {
             <ButtonLink href={`/patient/records/${data.record.encounter_id}`}>
               {t.records.prescription}
               <span className="nudge">
-                <ArrowRight size={18} />
+                <ArrowRight size={16} />
               </span>
             </ButtonLink>
           </Card>

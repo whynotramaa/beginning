@@ -15,5 +15,5 @@ const save = async (name: string, value: string) => {
 };
 export const setLanguage = async (data: FormData) => save("lang", data.get("lang") === "ne" ? "ne" : "en");
 export const toggleTheme = async () =>
-  save("theme", (await cookies()).get("theme")?.value === "lights" ? "day" : "lights");
+  save("theme", (await cookies()).get("theme")?.value === "dark" ? "light" : "dark");
 export const choosePatient = async (data: FormData) => save("patient", String(data.get("patient")).slice(0, 36));

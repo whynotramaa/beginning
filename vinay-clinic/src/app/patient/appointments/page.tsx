@@ -26,14 +26,14 @@ export default async function Visits() {
         <li key={v.id}>
           <Link href={`/patient/appointments/${v.id}`} className="group flex items-center gap-4">
             <span className="min-w-0 flex-1">
-              <span className="num block font-semibold">
+              <span className="num block font-medium">
                 {fmtDate(v.starts_at, lang)}, {fmtTime(v.starts_at, lang)}
               </span>
               <span className="text-ink2">{pick(v.name_en, v.name_ne)}</span>
             </span>
             <Badge tone={TONES[v.status]}>{t.visits.status[v.status as "BOOKED"]}</Badge>
             <span className="text-ink3 transition-transform group-hover:translate-x-1">
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </span>
           </Link>
         </li>

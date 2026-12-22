@@ -31,7 +31,7 @@ export default async function Contact() {
           <div>
             <a className="btn" data-variant="soft" href={map} target="_blank" rel="noreferrer">
               {t.contact.directions}
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={16} />
             </a>
           </div>
         )}

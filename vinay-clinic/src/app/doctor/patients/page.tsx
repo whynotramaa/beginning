@@ -27,7 +27,7 @@ export default async function Patients({ searchParams }: { searchParams: Promise
           variant="primary"
           trigger={
             <>
-              <UserPlus size={20} />
+              <UserPlus size={18} />
               New patient
             </>
           }
@@ -47,15 +47,15 @@ export default async function Patients({ searchParams }: { searchParams: Promise
     >
       <form className="flex gap-2" role="search">
         <input
-          className="input bg-s1!"
+          className="input"
           type="search"
           name="q"
           defaultValue={term}
           placeholder="Name, phone or patient number"
           aria-label="Search patients"
         />
-        <Button type="submit" icon aria-label="Search" className="shrink-0">
-          <Search size={20} />
+        <Button type="submit" icon aria-label="Search">
+          <Search size={18} />
         </Button>
       </form>
       <Card>
@@ -66,7 +66,7 @@ export default async function Patients({ searchParams }: { searchParams: Promise
                 <Link href={`/doctor/patients/${p.id}`} className="group flex items-center gap-4">
                   <Avatar seed={p.id} />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{p.full_name}</span>
+                    <span className="block font-medium">{p.full_name}</span>
                     <span className="text-ink2">
                       #{p.code}
                       {p.dob && `, ${ageFrom(p.dob)} years`}
@@ -74,7 +74,7 @@ export default async function Patients({ searchParams }: { searchParams: Promise
                     </span>
                   </span>
                   <span className="text-ink3 transition-transform group-hover:translate-x-1">
-                    <ChevronRight size={20} />
+                    <ChevronRight size={18} />
                   </span>
                 </Link>
               </li>

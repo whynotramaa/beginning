@@ -30,13 +30,13 @@ export default async function PublicLayout({ children }: { children: ReactNode }
     </>
   );
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <a href="#main" className="btn absolute -top-20 left-4 z-50 focus:top-4" data-variant="primary">
         {t.nav.skip}
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <div className="-ml-1 mr-auto">
+          <div className="mr-auto">
             <Brand />
           </div>
           <nav className="hidden items-center xl:flex" aria-label={t.nav.menu}>
@@ -59,9 +59,9 @@ export default async function PublicLayout({ children }: { children: ReactNode }
               className="max-md:hidden"
               label={
                 <span className="btn" data-variant="soft">
-                  <LogIn size={18} />
+                  <LogIn size={16} />
                   {t.nav.login}
-                  <ChevronDown size={16} />
+                  <ChevronDown size={14} />
                 </span>
               }
             >
@@ -74,8 +74,8 @@ export default async function PublicLayout({ children }: { children: ReactNode }
           <Menu
             className="xl:hidden"
             label={
-              <span className="btn" data-variant="ghost" data-icon role="button" aria-label={t.nav.menu}>
-                <MenuIcon size={24} />
+              <span className="btn bleed-end" data-variant="ghost" data-icon role="button" aria-label={t.nav.menu}>
+                <MenuIcon size={20} />
               </span>
             }
           >
@@ -105,13 +105,13 @@ export default async function PublicLayout({ children }: { children: ReactNode }
           </Menu>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
         {children}
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1fr_auto_auto] sm:gap-16 sm:px-6">
           <div className="grid max-w-sm content-start gap-3">
-            <p className="font-head text-heading font-semibold">{pick(brand.en, brand.ne)}</p>
+            <p className="text-heading font-medium">{pick(brand.en, brand.ne)}</p>
             <p className="text-label text-ink2">{t.common.emergency}</p>
           </div>
           <nav className="grid content-start gap-2" aria-label={t.footer.clinic}>
@@ -132,6 +132,6 @@ export default async function PublicLayout({ children }: { children: ReactNode }
           </nav>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

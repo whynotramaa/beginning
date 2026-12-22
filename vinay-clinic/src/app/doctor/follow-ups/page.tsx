@@ -45,7 +45,7 @@ export default async function FollowUps() {
               <ul className="rows">
                 {list.map((f) => (
                   <li key={f.id} className="flex flex-wrap items-center gap-3">
-                    <Avatar seed={f.patient_id} size={40} />
+                    <Avatar seed={f.patient_id} />
                     <span className="min-w-44 flex-1">
                       <Link href={`/doctor/patients/${f.patient_id}`} className="font-medium hover:underline">
                         {f.full_name}

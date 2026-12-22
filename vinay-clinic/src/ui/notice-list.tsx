@@ -20,7 +20,7 @@ export const NoticeList = ({ items, lang }: { items: Notice[]; lang: string }) =
           <Link href={n.href} className="flex gap-3">
             <span className={`mt-2 size-2.5 shrink-0 rounded-full ${n.read_at ? "bg-s3" : "bg-accent"}`} />
             <span className="min-w-0">
-              <span className="block font-semibold">{text.title}</span>
+              <span className="block font-medium">{text.title}</span>
               <span className="block text-ink2">{text.body}</span>
               <span className="text-label text-ink3">{fmtDateTime(n.created_at, lang)}</span>
             </span>

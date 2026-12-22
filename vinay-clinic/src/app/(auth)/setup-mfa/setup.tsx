@@ -45,7 +45,7 @@ export function MfaSetup({ t }: { t: AuthText }) {
         </div>
       </div>
       <div className="card grid gap-3">
-        <p className="font-semibold">Recovery codes</p>
+        <p className="font-medium">Recovery codes</p>
         <RecoveryList codes={setup.codes} />
       </div>
       <AuthForm

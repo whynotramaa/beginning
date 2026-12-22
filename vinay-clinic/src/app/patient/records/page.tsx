@@ -32,7 +32,7 @@ export default async function Records() {
               />
               <Link href={`/patient/records/${r.encounter_id}`} className="card lift flex items-center gap-4">
                 <span className="min-w-0 flex-1">
-                  <span className="num block text-heading font-semibold">{fmtDate(r.visit_date, lang)}</span>
+                  <span className="num block text-heading font-medium">{fmtDate(r.visit_date, lang)}</span>
                   <span className="line-clamp-2 text-ink2">{r.content.assessment || r.content.symptoms}</span>
                   {r.content.items.length > 0 && (
                     <span className="mt-1 block text-label text-ink3">
@@ -42,7 +42,7 @@ export default async function Records() {
                 </span>
                 {r.revision > 1 && <Badge tone="warn">{t.records.corrected}</Badge>}
                 <span className="text-ink3">
-                  <ChevronRight size={20} />
+                  <ChevronRight size={18} />
                 </span>
               </Link>
             </li>

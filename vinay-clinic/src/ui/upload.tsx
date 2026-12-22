@@ -49,7 +49,7 @@ export function Upload({ patient, t }: { patient: string; t: Messages["documents
         <span className="text-accent-text">
           <CloudUpload size={32} />
         </span>
-        <span className="font-semibold">
+        <span className="font-medium">
           {progress === null ? t.drop : `${t.uploading} ${Math.round(progress * 100)}%`}
         </span>
         <span className="text-label text-ink3">{t.limit}</span>

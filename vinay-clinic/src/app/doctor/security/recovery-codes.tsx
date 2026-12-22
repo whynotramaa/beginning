@@ -11,7 +11,7 @@ export function RecoveryCodes() {
   return (
     <ActionForm
       quiet
-      className="grid items-end gap-4 sm:grid-cols-[1fr_auto]"
+      className="grid max-w-md justify-items-start gap-4 *:first:w-full"
       action={async (_, data) => {
         const { data: made, error } = await authClient.twoFactor.generateBackupCodes({
           password: String(data.get("password")),

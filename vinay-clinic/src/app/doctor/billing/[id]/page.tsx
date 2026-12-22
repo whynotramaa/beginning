@@ -48,11 +48,11 @@ export default async function Bill({ params }: { params: Promise<{ id: string }>
   return (
     <div className="grid gap-4">
       <div className="no-print flex flex-wrap gap-2">
-        <ButtonLink href={`/doctor/patients/${i.patient_id}`} variant="ghost" className="mr-auto">
+        <ButtonLink href={`/doctor/patients/${i.patient_id}`} variant="ghost" className="bleed-start mr-auto">
           Patient record
         </ButtonLink>
         <PrintButton variant="soft">
-          <Printer size={20} />
+          <Printer size={18} />
           Print
         </PrintButton>
         {i.status === "ISSUED" && i.paid_paisa > 0 && (

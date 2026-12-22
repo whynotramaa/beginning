@@ -117,10 +117,16 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
         action={
           <div className="flex gap-1">
             <ButtonLink icon variant="ghost" href={`?day=${addDays(day, -1)}`} aria-label="Previous day">
-              <ChevronLeft size={20} />
+              <ChevronLeft size={18} />
             </ButtonLink>
-            <ButtonLink icon variant="ghost" href={`?day=${addDays(day, 1)}`} aria-label="Next day">
-              <ChevronRight size={20} />
+            <ButtonLink
+              icon
+              variant="ghost"
+              className="bleed-end"
+              href={`?day=${addDays(day, 1)}`}
+              aria-label="Next day"
+            >
+              <ChevronRight size={18} />
             </ButtonLink>
           </div>
         }
@@ -129,7 +135,7 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
           <ul className="rows">
             {d.sessions.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3">
-                <span className="num w-20 font-semibold">{fmtTime(s.starts_at)}</span>
+                <span className="num w-20 font-medium">{fmtTime(s.starts_at)}</span>
                 <span className="min-w-44 flex-1">
                   <span className="font-medium">{s.patient_name}</span>
                   <span className="block text-ink2">
@@ -154,8 +160,8 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
                     )}
                     <ActionForm action={changeSession}>
                       <Hidden id={s.id} to="CANCELLED" />
-                      <HoldSubmit variant="ghost" size="sm" hint="Hold to cancel">
-                        Cancel
+                      <HoldSubmit variant="ghost" size="sm" hint="Keep holding">
+                        Hold to cancel
                       </HoldSubmit>
                     </ActionForm>
                   </>
@@ -176,7 +182,7 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
               );
               return (
                 <li key={p.id} className="flex flex-wrap items-center gap-3">
-                  <Avatar seed={p.patient_id} size={40} />
+                  <Avatar seed={p.patient_id} />
                   <span className="min-w-44 flex-1">
                     <Link href={`/doctor/patients/${p.patient_id}`} className="font-medium hover:underline">
                       {p.patient_name}
@@ -226,7 +232,7 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
               size="sm"
               trigger={
                 <>
-                  <Plus size={16} />
+                  <Plus size={14} />
                   Add
                 </>
               }
@@ -265,7 +271,7 @@ export default async function Panchakarma({ searchParams }: { searchParams: Prom
               size="sm"
               trigger={
                 <>
-                  <Plus size={16} />
+                  <Plus size={14} />
                   Add
                 </>
               }

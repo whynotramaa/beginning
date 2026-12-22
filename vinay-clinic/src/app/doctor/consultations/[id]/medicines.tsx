@@ -78,7 +78,7 @@ export function Medicines({
               aria-label={`Remove ${item.name || `medicine ${n + 1}`}`}
               onClick={() => onChange(items.filter((_, k) => k !== n))}
             >
-              <X size={20} />
+              <X size={18} />
             </Button>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -143,7 +143,7 @@ export function Medicines({
       ))}
       <div>
         <Button onClick={onAdd} disabled={items.length >= 30}>
-          <Plus size={18} />
+          <Plus size={16} />
           Add medicine
         </Button>
       </div>

@@ -20,7 +20,7 @@ export default async function Medicine() {
       <Card>
         <DoseList doses={doses} patientId={active.id} t={t} />
       </Card>
-      {doses.length > 0 && <Alert tone="warn" icon={<Info size={20} />} title={t.medicine.warn} />}
+      {doses.length > 0 && <Alert tone="warn" icon={<Info size={18} />} title={t.medicine.warn} />}
       {history.length > 0 && (
         <Card title={t.records.history}>
           <ul className="rows">

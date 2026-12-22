@@ -7,12 +7,12 @@ import type { nextTimes } from "@/lib/public";
 export async function NextTimes({ times }: { times: Awaited<ReturnType<typeof nextTimes>> }) {
   const { t, lang } = await i18n();
   return (
-    <section className="card grid gap-5 sm:p-8!" aria-labelledby="next-times">
+    <section className="card grid gap-5 sm:p-6!" aria-labelledby="next-times">
       <div>
         <h2 id="next-times" className="text-heading">
           {t.home.nextTitle}
         </h2>
-        {times && <p className="num mt-1 text-title font-semibold">{fmtDate(times.day, lang)}</p>}
+        {times && <p className="num mt-1 text-title font-medium">{fmtDate(times.day, lang)}</p>}
       </div>
       {times ? (
         <>
@@ -21,7 +21,7 @@ export async function NextTimes({ times }: { times: Awaited<ReturnType<typeof ne
               <Link
                 key={slot}
                 href={`/patient/book?${new URLSearchParams({ service: times.service, slot })}`}
-                className="slot num grid h-16 place-items-center text-heading"
+                className="slot num h-14!"
                 style={{ "--i": i * 3 } as React.CSSProperties}
               >
                 {fmtTime(slot, lang)}
@@ -31,7 +31,7 @@ export async function NextTimes({ times }: { times: Awaited<ReturnType<typeof ne
           <Link href="/patient/book" className="btn justify-self-start" data-variant="soft">
             {t.home.moreTimes}
             <span className="nudge">
-              <ArrowRight size={18} />
+              <ArrowRight size={16} />
             </span>
           </Link>
         </>

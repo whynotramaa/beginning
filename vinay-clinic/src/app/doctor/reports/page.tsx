@@ -71,15 +71,12 @@ export default async function Reports({
           href={`/doctor/reports/export?${new URLSearchParams({ range: "custom", ...days })}`}
           download
         >
-          <FileDown size={20} />
+          <FileDown size={18} />
           Export CSV
         </a>
       }
     >
-      <nav
-        className="seg justify-self-start max-sm:grid-flow-row! max-sm:grid-cols-2 max-sm:rounded-card!"
-        aria-label="Dates"
-      >
+      <nav className="seg justify-self-start" aria-label="Dates">
         {LABELS.map(([k, label]) => (
           <a key={k} href={`?range=${k}`} aria-current={k === kind ? "page" : undefined}>
             {label}

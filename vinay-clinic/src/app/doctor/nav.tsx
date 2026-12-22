@@ -11,8 +11,8 @@ import {
   Inbox,
   LayoutGrid,
   ClipboardList,
+  Cross,
   MessageCircle,
-  Plant,
   Receipt,
   Settings,
   ShieldCheck,
@@ -38,51 +38,51 @@ export function DoctorNav({
     [
       "Daily work",
       [
-        ["/doctor", "Overview", <LayoutGrid key="i" size={20} />],
-        ["/doctor/queue", "Queue", <ClipboardList key="i" size={20} />, waiting],
-        ["/doctor/appointments", "Appointments", <Calendar key="i" size={20} />],
-        ["/doctor/follow-ups", "Follow-ups", <AlarmClock key="i" size={20} />],
+        ["/doctor", "Overview", <LayoutGrid key="i" size={18} />],
+        ["/doctor/queue", "Queue", <ClipboardList key="i" size={18} />, waiting],
+        ["/doctor/appointments", "Appointments", <Calendar key="i" size={18} />],
+        ["/doctor/follow-ups", "Follow-ups", <AlarmClock key="i" size={18} />],
       ],
     ],
     [
       "Clinical work",
       [
-        ["/doctor/patients", "Patients", <Users key="i" size={20} />],
-        ["/doctor/medicines", "Medicines", <Plant key="i" size={20} />],
-        ["/doctor/templates", "Templates", <BookBookmark key="i" size={20} />],
+        ["/doctor/patients", "Patients", <Users key="i" size={18} />],
+        ["/doctor/medicines", "Medicines", <Cross key="i" size={18} />],
+        ["/doctor/templates", "Templates", <BookBookmark key="i" size={18} />],
       ],
     ],
     [
       "Communication",
       [
-        features.messaging && ["/doctor/messages", "Messages", <MessageCircle key="i" size={20} />, unread],
-        ["/doctor/notifications", "Notifications", <Inbox key="i" size={20} />, notices],
+        features.messaging && ["/doctor/messages", "Messages", <MessageCircle key="i" size={18} />, unread],
+        ["/doctor/notifications", "Notifications", <Inbox key="i" size={18} />, notices],
       ],
     ],
     [
       "Clinic operations",
       [
-        ["/doctor/billing", "Billing", <Receipt key="i" size={20} />],
-        features.pharmacy && ["/doctor/pharmacy", "Pharmacy", <Archive key="i" size={20} />],
-        features.panchakarma && ["/doctor/panchakarma", "Panchakarma", <Hand key="i" size={20} />],
-        features.memberships && ["/doctor/packages", "Packages", <Gift key="i" size={20} />],
+        ["/doctor/billing", "Billing", <Receipt key="i" size={18} />],
+        features.pharmacy && ["/doctor/pharmacy", "Pharmacy", <Archive key="i" size={18} />],
+        features.panchakarma && ["/doctor/panchakarma", "Panchakarma", <Hand key="i" size={18} />],
+        features.memberships && ["/doctor/packages", "Packages", <Gift key="i" size={18} />],
       ],
     ],
     [
       "Administration",
       [
-        ["/doctor/reports", "Reports", <ChartBar key="i" size={20} />],
-        ["/doctor/settings", "Settings", <Settings key="i" size={20} />],
-        ["/doctor/audit", "Audit log", <History key="i" size={20} />],
-        ["/doctor/security", "Security", <ShieldCheck key="i" size={20} />],
+        ["/doctor/reports", "Reports", <ChartBar key="i" size={18} />],
+        ["/doctor/settings", "Settings", <Settings key="i" size={18} />],
+        ["/doctor/audit", "Audit log", <History key="i" size={18} />],
+        ["/doctor/security", "Security", <ShieldCheck key="i" size={18} />],
       ],
     ],
   ];
   return (
-    <nav className="grid gap-3" aria-label="Workspace">
+    <nav className="grid gap-4" aria-label="Workspace">
       {groups.map(([title, items]) => (
         <div key={title}>
-          <p className="px-3 text-label text-ink3">{title}</p>
+          <p className="px-2.5 pb-1 text-label text-ink3">{title}</p>
           {items
             .filter((i) => i !== false)
             .map(([href, label, icon, count]) => (
@@ -90,7 +90,7 @@ export function DoctorNav({
                 <span>{icon}</span>
                 {label}
                 {Boolean(count) && (
-                  <span className="num ml-auto rounded-full bg-s3 px-2 text-label font-semibold text-ink">{count}</span>
+                  <span className="num ml-auto rounded-full bg-s3 px-2 text-label font-medium text-ink">{count}</span>
                 )}
               </NavLink>
             ))}

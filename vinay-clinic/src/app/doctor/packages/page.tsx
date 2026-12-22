@@ -26,7 +26,7 @@ export default async function Packages() {
           variant="primary"
           trigger={
             <>
-              <Plus size={20} />
+              <Plus size={18} />
               New package
             </>
           }
@@ -42,7 +42,7 @@ export default async function Packages() {
           <ul className="rows">
             {live.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center gap-3">
-                <Avatar seed={m.patient_id} size={40} />
+                <Avatar seed={m.patient_id} />
                 <span className="min-w-40 flex-1">
                   <Link href={`/doctor/patients/${m.patient_id}`} className="font-medium hover:underline">
                     {m.patient_name}
@@ -89,7 +89,7 @@ export default async function Packages() {
             {d.packages.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-4">
                 <span className="min-w-48 flex-1">
-                  <span className="block font-semibold">{p.name_en}</span>
+                  <span className="block font-medium">{p.name_en}</span>
                   <span className="text-ink2">
                     {npr(p.price_paisa)}, {p.months} months.{" "}
                     {p.benefits.map((b) => `${b.name_en}${b.uses ? ` x${b.uses}` : ""}`).join(", ")}

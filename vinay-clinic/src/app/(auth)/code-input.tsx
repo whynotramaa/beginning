@@ -14,7 +14,7 @@ export function CodeInput({ label }: { label: string }) {
             key={i}
             aria-hidden
             data-active={i === code.length || undefined}
-            className="num grid h-16 place-items-center rounded-control border border-line bg-s2 text-title font-semibold transition-colors data-active:border-ink"
+            className="num grid h-13 place-items-center rounded-control border border-edge bg-canvas text-title font-medium transition-colors data-active:border-accent data-active:outline-3 data-active:outline-accent/20"
           >
             {code[i] && (
               <b key={code[i]} className="rise">

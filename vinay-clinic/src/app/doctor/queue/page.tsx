@@ -24,11 +24,11 @@ export default async function Queue() {
       action={
         <>
           <ButtonLink href="/waiting-room" target="_blank">
-            <Tv size={20} />
+            <Tv size={18} />
             Waiting room screen
           </ButtonLink>
           <ButtonLink href="/doctor/patients">
-            <UserPlus size={20} />
+            <UserPlus size={18} />
             Add patient
           </ButtonLink>
         </>

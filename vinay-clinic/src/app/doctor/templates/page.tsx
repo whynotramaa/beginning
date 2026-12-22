@@ -39,7 +39,7 @@ export default async function Templates() {
           variant="primary"
           trigger={
             <>
-              <Plus size={20} />
+              <Plus size={18} />
               Add template
             </>
           }
@@ -64,7 +64,7 @@ export default async function Templates() {
                 {rows.map((t) => (
                   <li key={t.id} className="flex items-start gap-3">
                     <span className="min-w-0 flex-1">
-                      <span className="font-semibold">{t.name}</span>
+                      <span className="font-medium">{t.name}</span>
                       <span className="line-clamp-2 text-ink2">{t.body_en}</span>
                     </span>
                     {!t.active && <Badge>Not in use</Badge>}

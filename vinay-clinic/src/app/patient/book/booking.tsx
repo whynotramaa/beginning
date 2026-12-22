@@ -24,16 +24,16 @@ function Choices({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 font-medium text-ink2">{legend}</legend>
+      <legend className="mb-2">{legend}</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         {items.map((i) => (
           <label
             key={i.id}
-            className="card flex cursor-pointer items-center gap-4 p-4 transition-colors has-checked:border-accent-text has-focus-visible:outline-2"
+            className="card flex cursor-pointer items-center gap-4 p-4 transition-colors has-checked:border-accent has-focus-visible:outline-2"
           >
             {i.art}
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{i.name}</span>
+              <span className="block font-medium">{i.name}</span>
               {i.detail && <span className="text-label text-ink3">{i.detail}</span>}
             </span>
             <input
@@ -76,7 +76,7 @@ export function Booking({
   const [what, setWhat] = useState(service);
   const [slot, setSlot] = useState("");
   return (
-    <ActionForm action={visit ? moveVisit : bookVisit} quiet className="grid gap-8">
+    <ActionForm action={visit ? moveVisit : bookVisit} quiet className="grid gap-6">
       {visit ? (
         <Hidden visit={visit} />
       ) : (
@@ -93,14 +93,14 @@ export function Booking({
       <SlotPicker service={what} text={text} lang={lang} days={days} initial={initialSlot} onPick={setSlot} />
       {!visit && <Area label={text.reason} hint={text.reasonHint} name="reason" maxLength={500} />}
       {slot && (
-        <div className="rise sticky bottom-24 z-20 flex items-center justify-between gap-3 rounded-card border border-line bg-s1 p-3 pl-5 md:bottom-4">
+        <div className="rise sticky bottom-24 z-20 flex items-center justify-between gap-3 rounded-card border border-line bg-raised p-3 pl-4 md:bottom-4">
           <p className="min-w-0">
             <span className="block text-label text-ink3">{people.find((p) => p.id === who)?.name}</span>
-            <span key={slot} className="rise block font-semibold">
+            <span key={slot} className="rise block font-medium">
               {fmtDateTime(slot, lang)}
             </span>
           </p>
-          <Submit>{visit ? text.moveConfirm : text.confirm}</Submit>
+          <Submit variant="accent">{visit ? text.moveConfirm : text.confirm}</Submit>
         </div>
       )}
     </ActionForm>

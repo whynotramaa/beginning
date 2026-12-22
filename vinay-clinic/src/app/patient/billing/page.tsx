@@ -21,13 +21,13 @@ export default async function Bills() {
               <li key={i.id}>
                 <Link href={`/patient/billing/${i.id}`} className="flex items-center gap-4">
                   <span className="min-w-0 flex-1">
-                    <span className="num block font-semibold">
+                    <span className="num block font-medium">
                       {t.bills.invoice} {i.number}
                     </span>
                     <span className="text-ink2">{fmtDate(i.issued_at ?? i.created_at, lang)}</span>
                   </span>
-                  <span className="num font-semibold">{npr(i.total_paisa)}</span>
                   <PaymentBadge invoice={i} t={t.bills} />
+                  <span className="num min-w-20 text-right font-medium">{npr(i.total_paisa)}</span>
                 </Link>
               </li>
             ))}

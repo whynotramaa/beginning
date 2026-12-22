@@ -30,11 +30,11 @@ export default async function Record({ params }: { params: Promise<{ id: string 
   return (
     <div className="grid gap-4">
       <div className="no-print flex justify-between gap-2">
-        <ButtonLink href="/patient/records" variant="ghost">
+        <ButtonLink href="/patient/records" variant="ghost" className="bleed-start">
           {t.common.back}
         </ButtonLink>
         <PrintButton>
-          <Printer size={20} />
+          <Printer size={18} />
           {t.records.print}
         </PrintButton>
       </div>

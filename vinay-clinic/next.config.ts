@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV !== "production";
@@ -15,6 +16,7 @@ const csp = [
 ].join("; ");
 
 const config: NextConfig = {
+  env: { FACE: existsSync("public/fonts/haffer-500.woff2") ? "haffer" : "" },
   poweredByHeader: false,
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },

@@ -21,7 +21,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         {!doctor && (
           <span>
             {t.auth.noAccount}{" "}
-            <Link className="font-semibold underline" href="/register">
+            <Link className="font-medium underline" href="/register">
               {t.auth.create}
             </Link>
           </span>

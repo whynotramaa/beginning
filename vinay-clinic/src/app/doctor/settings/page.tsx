@@ -85,10 +85,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   }));
   return (
     <Page title="Settings">
-      <nav
-        className="seg justify-self-start max-sm:grid-flow-row! max-sm:w-full max-sm:grid-cols-2 max-sm:rounded-card!"
-        aria-label="Settings"
-      >
+      <nav className="seg justify-self-start" aria-label="Settings">
         {TABS.map(([k, label]) => (
           <a key={k} href={`?tab=${k}`} aria-current={k === tab ? "page" : undefined}>
             {label}
@@ -160,7 +157,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               <Field label="Opens" name="opens" type="time" required />
               <Field label="Closes" name="closes" type="time" required />
               <fieldset className="flex flex-wrap gap-2 sm:col-span-full">
-                <legend className="mb-2 font-medium text-ink2">Days</legend>
+                <legend className="mb-1.5">Days</legend>
                 {DAYS.map((name, w) => (
                   <label
                     key={name}
@@ -173,7 +170,9 @@ export default async function Settings({ searchParams }: { searchParams: Promise
                   </label>
                 ))}
               </fieldset>
-              <Submit>Add hours</Submit>
+              <div className="sm:col-span-full">
+                <Submit>Add hours</Submit>
+              </div>
             </ActionForm>
           </Card>
           <Card title="Holidays and special days">
@@ -183,7 +182,9 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               <Field label="Opens" hint="Leave empty to close all day" name="opens" type="time" />
               <Field label="Closes" name="closes" type="time" />
               <Field wide label="Note" hint="Optional" name="note" maxLength={200} />
-              <Submit variant="soft">Save day</Submit>
+              <div className="sm:col-span-full">
+                <Submit variant="soft">Save day</Submit>
+              </div>
             </ActionForm>
             {d.exceptions.length > 0 && (
               <ul className="rows mt-6 border-t border-line pt-4">
@@ -219,7 +220,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               variant="primary"
               trigger={
                 <>
-                  <Plus size={16} />
+                  <Plus size={14} />
                   Add service
                 </>
               }
@@ -234,7 +235,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             {d.services.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3">
                 <span className="min-w-44 flex-1">
-                  <span className="font-semibold">{s.name_en}</span>
+                  <span className="font-medium">{s.name_en}</span>
                   <span className="block text-ink2">
                     {s.duration_minutes} min, {s.price_paisa ? npr(s.price_paisa) : "no fee shown"}
                   </span>

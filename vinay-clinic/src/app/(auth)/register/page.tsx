@@ -11,7 +11,7 @@ export default async function Register() {
       <RegisterForm t={t.auth} lang={lang} />
       <p>
         {t.auth.hasAccount}{" "}
-        <Link className="font-semibold underline" href="/login">
+        <Link className="font-medium underline" href="/login">
           {t.auth.signIn}
         </Link>
       </p>

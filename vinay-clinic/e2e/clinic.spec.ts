@@ -296,7 +296,7 @@ for (const width of [360, 768, 1440]) {
 }
 
 test("pages hold up in the dark theme", async () => {
-  await patientSide.addCookies([{ name: "theme", value: "lights", url: "http://localhost:3100" }]);
+  await patientSide.addCookies([{ name: "theme", value: "dark", url: "http://localhost:3100" }]);
   const found: string[] = [];
   for (const path of ["/", ...PATIENT]) found.push(...(await problems(patient, path)));
   expect(found).toEqual([]);

@@ -14,7 +14,7 @@ export default async function Reset({ searchParams }: { searchParams: Promise<{ 
         <ResetForm t={t.auth} token={token} />
       ) : (
         <>
-          <Alert tone="live" icon={<CircleAlert size={20} />} title={t.auth.badLink} />
+          <Alert tone="live" icon={<CircleAlert size={18} />} title={t.auth.badLink} />
           <ButtonLink href="/forgot">{t.auth.again}</ButtonLink>
         </>
       )}

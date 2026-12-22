@@ -28,9 +28,9 @@ export default async function DoctorLayout({ children }: { children: ReactNode }
     </>
   );
   return (
-    <div className="lg:grid lg:grid-cols-[264px_1fr]">
-      <aside className="no-print sticky top-0 hidden h-dvh overflow-y-auto border-r border-line p-4 lg:block">
-        <div className="px-2 pb-6 pt-2">
+    <div className="lg:grid lg:grid-cols-[240px_1fr]">
+      <aside className="no-print sticky top-0 hidden h-dvh overflow-y-auto border-r border-line bg-s1 p-3 lg:block">
+        <div className="px-[11px] pb-5 pt-2">
           <Brand href="/doctor" />
         </div>
         {nav}
@@ -39,8 +39,8 @@ export default async function DoctorLayout({ children }: { children: ReactNode }
         <Brand href="/doctor" />
         <Menu
           label={
-            <span role="button" className="btn" data-variant="ghost" data-icon aria-label="Menu">
-              <MenuIcon size={24} />
+            <span role="button" className="btn bleed-end" data-variant="ghost" data-icon aria-label="Menu">
+              <MenuIcon size={20} />
             </span>
           }
         >

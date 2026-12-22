@@ -39,13 +39,13 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
             {list.map((i) => (
               <li key={i.id}>
                 <Link href={`/doctor/billing/${i.id}`} className="flex flex-wrap items-center gap-4">
-                  <span className="num w-16 font-semibold">{i.number}</span>
+                  <span className="num w-16 font-medium">{i.number}</span>
                   <span className="min-w-32 flex-1">
                     <span className="block font-medium">{i.patient_name}</span>
                     <span className="text-label text-ink3">{fmtDate(i.created_at)}</span>
                   </span>
-                  <span className="num font-semibold">{npr(i.total_paisa)}</span>
                   <PaymentBadge invoice={i} t={en.bills} />
+                  <span className="num min-w-20 text-right font-medium">{npr(i.total_paisa)}</span>
                 </Link>
               </li>
             ))}

@@ -34,7 +34,7 @@ export function PatientSwitch({
         ))}
       </select>
       <span className="pointer-events-none absolute right-0 text-ink3">
-        <ChevronDown size={18} />
+        <ChevronDown size={16} />
       </span>
     </label>
   );

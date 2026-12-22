@@ -24,7 +24,7 @@ export async function Sessions() {
         {all.map((s) => (
           <li key={s.id} className="flex items-center gap-3">
             <span className="text-ink3">
-              <Laptop size={22} />
+              <Laptop size={18} />
             </span>
             <span className="flex-1">
               <span className="block font-medium">{device(s.userAgent)}</span>

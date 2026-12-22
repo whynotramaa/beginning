@@ -25,8 +25,8 @@ export function Toaster() {
     <div className="toaster" role="status">
       {note && (
         <div key={note.id} className="toast">
-          <CircleCheck size={20} />
-          <span className="font-medium">{note.text}</span>
+          <CircleCheck size={18} />
+          {note.text}
         </div>
       )}
     </div>

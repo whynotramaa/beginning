@@ -35,14 +35,14 @@ export function Board({ initial, text, lang }: { initial: State; text: Messages[
         {board.called && (
           <p
             key={board.called}
-            className="pulse rounded-card px-8 py-4 font-head font-semibold text-accent-text [font-size:clamp(3.5rem,14vw,11rem)]"
+            className="pulse rounded-card px-8 py-4 font-medium text-accent-text [font-size:clamp(3.5rem,14vw,11rem)]"
           >
             <Digits value={board.called} />
           </p>
         )}
         {board.inside && (
           <p className="text-title text-ink2">
-            {text.inside} <span className="num font-semibold text-ink">{board.inside}</span>
+            {text.inside} <span className="num font-medium text-ink">{board.inside}</span>
           </p>
         )}
       </section>
@@ -52,7 +52,7 @@ export function Board({ initial, text, lang }: { initial: State; text: Messages[
           {board.waiting.slice(0, 8).map((token, i) => (
             <li
               key={token}
-              className={`rise num text-title font-semibold ${i ? "text-ink3" : ""}`}
+              className={`rise num text-title font-medium ${i ? "text-ink3" : ""}`}
               style={{ "--i": i } as React.CSSProperties}
             >
               {token}

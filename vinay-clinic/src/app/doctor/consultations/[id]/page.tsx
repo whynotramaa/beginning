@@ -93,10 +93,10 @@ export default async function Consultation({ params }: { params: Promise<{ id: s
   );
   const allergy =
     e.allergy_status === "known" ? (
-      <Alert tone="live" icon={<TriangleAlert size={20} />} title={`Allergies: ${e.allergies}`} />
+      <Alert tone="live" icon={<TriangleAlert size={18} />} title={`Allergies: ${e.allergies}`} />
     ) : (
       e.allergy_status !== "none" && (
-        <Alert tone="warn" icon={<TriangleAlert size={20} />} title="Allergies have not been checked" />
+        <Alert tone="warn" icon={<TriangleAlert size={18} />} title="Allergies have not been checked" />
       )
     );
   const past = d.past.length > 0 && (
@@ -183,29 +183,29 @@ export default async function Consultation({ params }: { params: Promise<{ id: s
       <Alert
         tone={shared ? "good" : "warn"}
         title={shared ? `The patient can read version ${e.revision}` : "The patient cannot see this yet"}
-      >
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          {!shared && (
-            <ActionForm action={share}>
-              <Hidden id={id} />
-              <Submit>Share with patient</Submit>
-            </ActionForm>
-          )}
-          <Sheet trigger="Correct this record" title="Correct this record" close="Close">
-            <ActionForm action={reopen} quiet className="grid gap-5">
-              <Hidden id={id} />
-              <p className="text-ink2">
-                Version {e.revision} is kept. The patient sees your reason with the corrected version.
-              </p>
-              <Field label="Reason" name="reason" required minLength={5} maxLength={500} />
-              <Submit>Open for editing</Submit>
-            </ActionForm>
-          </Sheet>
-        </div>
-      </Alert>
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            {!shared && (
+              <ActionForm action={share}>
+                <Hidden id={id} />
+                <Submit>Share with patient</Submit>
+              </ActionForm>
+            )}
+            <Sheet trigger="Correct this record" title="Correct this record" close="Close">
+              <ActionForm action={reopen} quiet className="grid gap-5">
+                <Hidden id={id} />
+                <p className="text-ink2">
+                  Version {e.revision} is kept. The patient sees your reason with the corrected version.
+                </p>
+                <Field label="Reason" name="reason" required minLength={5} maxLength={500} />
+                <Submit>Open for editing</Submit>
+              </ActionForm>
+            </Sheet>
+          </div>
+        }
+      />
       <div className="grid items-start gap-4 xl:grid-cols-[1.5fr_1fr]">
-        <div className="grid gap-3">
-          <h2 className="text-heading">{shared ? "What the patient reads" : "Preview for the patient"}</h2>
+        <section aria-label={shared ? "What the patient reads" : "Preview for the patient"}>
           <RecordSheet
             record={{
               encounter_id: id,
@@ -225,7 +225,7 @@ export default async function Consultation({ params }: { params: Promise<{ id: s
             t={lang === "ne" ? ne : en}
             lang={lang}
           />
-        </div>
+        </section>
         <div className="grid gap-4">
           <Card title="Clinical record" action={<Badge>Only you</Badge>}>
             <Facts items={facts} />

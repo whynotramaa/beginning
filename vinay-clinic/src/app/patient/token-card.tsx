@@ -18,21 +18,21 @@ export function TokenCard({ token, t, lang }: { token: LiveToken; t: Messages; l
         <div>
           <p className="text-ink2">{t.patient.token}</p>
           <p
-            className={`text-display font-semibold text-accent-text ${token.status === "CALLED" ? "pulse w-fit rounded-control" : ""}`}
+            className={`text-display font-medium text-accent-text ${token.status === "CALLED" ? "pulse w-fit rounded-control" : ""}`}
           >
             <Digits value={token.token} />
           </p>
         </div>
         {waiting && token.ahead > 0 && (
           <p className="text-right">
-            <span className="text-title font-semibold">
+            <span className="text-title font-medium">
               <Digits value={token.ahead} />
             </span>
             <span className="block text-ink2">{t.patient.ahead}</span>
           </p>
         )}
-        {waiting && token.ahead === 0 && <p className="text-heading font-head font-semibold">{t.patient.next}</p>}
-        {line && <p className="text-heading font-head font-semibold">{line}</p>}
+        {waiting && token.ahead === 0 && <p className="text-heading font-medium">{t.patient.next}</p>}
+        {line && <p className="text-heading font-medium">{line}</p>}
       </div>
       {waiting && (
         <>

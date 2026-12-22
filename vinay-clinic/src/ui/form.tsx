@@ -63,8 +63,8 @@ export function ActionForm({
       >
         {children}
         {state?.error && !pending && (
-          <p role="alert" className="alert rise mt-2 w-full" data-tone="live">
-            <CircleAlert size={20} />
+          <p role="alert" className="alert shake mt-2 w-full" data-tone="live">
+            <CircleAlert size={18} />
             <span className="text-ink">{state.error}</span>
           </p>
         )}
@@ -92,14 +92,14 @@ export function StateLabel({ pending, done, children }: { pending: boolean; done
         <RefreshIcon />
       </span>
       <span aria-hidden data-off={pending || !done || undefined}>
-        <Check size={20} />
+        <Check size={18} />
       </span>
     </span>
   );
 }
 const RefreshIcon = () => (
   <span className="animate-spin">
-    <RefreshCw size={18} />
+    <RefreshCw size={16} />
   </span>
 );
 
@@ -228,7 +228,7 @@ export function Select({
   );
 }
 export const Tick = ({ label, ...rest }: Omit<ComponentProps<"input">, "type"> & { label: ReactNode }) => (
-  <label className="flex min-h-12 items-center gap-3 sm:col-span-full">
+  <label className="flex min-h-(--control) items-center gap-2.5 sm:col-span-full">
     <input type="checkbox" className="tick" {...rest} />
     <span>{label}</span>
   </label>

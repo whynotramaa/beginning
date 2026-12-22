@@ -24,7 +24,7 @@ export default async function Ask() {
       <Live every={hours.open ? 10_000 : 60_000} />
       <Alert
         tone={hours.open ? "good" : undefined}
-        icon={<Clock size={20} />}
+        icon={<Clock size={18} />}
         title={hours.open ? fill(t.ask.open, { t: fmtTime(hours.to!, lang) }) : t.ask.closed}
       >
         {!hours.open && (hours.from ? fill(t.ask.next, { t: fmtDateTime(hours.from, lang) }) : t.ask.noNext)}
@@ -51,7 +51,7 @@ export default async function Ask() {
         </div>
       </Card>
       <p className="flex gap-2 text-ink2">
-        <CircleAlert size={20} />
+        <CircleAlert size={18} />
         <span>{t.ask.notUrgent}</span>
       </p>
     </Page>

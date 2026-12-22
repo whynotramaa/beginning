@@ -48,7 +48,7 @@ export default async function Messages() {
                 <Link href={`/doctor/messages/${r.patient_id}`} className="flex items-center gap-4">
                   <Avatar seed={r.patient_id} />
                   <span className="min-w-0 flex-1">
-                    <span className={`block ${r.unread ? "font-semibold" : "font-medium"}`}>{r.full_name}</span>
+                    <span className={`block ${r.unread ? "font-medium" : "font-medium"}`}>{r.full_name}</span>
                     <span className="block truncate text-ink2">
                       {r.from_doctor && "You: "}
                       {r.body}

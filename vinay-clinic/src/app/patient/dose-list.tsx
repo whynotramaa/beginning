@@ -22,7 +22,7 @@ export function DoseList({
   const left = doses.filter((d) => d.taken === null).length;
   return (
     <div className="grid gap-5">
-      {left === 0 && <p className="text-heading font-head font-semibold text-good">{t.patient.allDone}</p>}
+      {left === 0 && <p className="text-heading font-medium text-good">{t.patient.allDone}</p>}
       {SLOTS.map((slot) => {
         const due = doses.filter((d) => d.slot === slot);
         const Icon = ICONS[slot];
@@ -30,14 +30,14 @@ export function DoseList({
           due.length > 0 && (
             <section key={slot}>
               <h3 className="mb-2 flex items-center gap-2 text-ink2">
-                <Icon size={20} />
+                <Icon size={18} />
                 {t.medicine[slot]}
               </h3>
               <ul className="rows">
                 {due.map((d) => (
                   <li key={`${d.encounterId}${d.item}`} className="flex items-center justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="font-semibold">
+                      <p className="font-medium">
                         {d.medicine.name} <span className="font-normal text-ink2">{d.medicine.strength}</span>
                       </p>
                       <p className="text-ink2">

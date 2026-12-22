@@ -6,7 +6,7 @@ import { Mark } from "./art";
 export async function Brand({ href = "/" }: { href?: string }) {
   const { pick } = await i18n();
   return (
-    <Link href={href} aria-label={pick(brand.en, brand.ne)} className="grid size-12 place-items-center rounded-control">
+    <Link href={href} aria-label={pick(brand.en, brand.ne)} className="block shrink-0 rounded-small">
       <Mark />
     </Link>
   );

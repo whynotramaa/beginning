@@ -40,7 +40,7 @@ export function InvoiceSheet({
 }) {
   const b = t.bills;
   const total = (label: string, value: number, strong?: boolean) => (
-    <div className={`flex justify-between gap-8 ${strong ? "text-heading font-semibold" : ""}`}>
+    <div className={`flex justify-between gap-8 ${strong ? "text-heading font-medium" : ""}`}>
       <dt>{label}</dt>
       <dd className="num">{npr(value)}</dd>
     </div>
@@ -49,9 +49,9 @@ export function InvoiceSheet({
     <article className="card grid gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
         <div className="flex items-center gap-3">
-          <Mark size={48} />
+          <Mark size={40} />
           <div>
-            <p className="font-head text-heading font-semibold">{lang === "ne" ? brand.ne : brand.en}</p>
+            <p className="text-heading font-medium">{lang === "ne" ? brand.ne : brand.en}</p>
             <p className="num text-ink2">
               {b.invoice} {i.number}
             </p>

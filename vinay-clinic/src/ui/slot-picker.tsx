@@ -51,9 +51,9 @@ export function SlotPicker({ service, text, lang, days = 30, initial, onPick }: 
       new Date(`${d}T00:00:00Z`),
     );
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-5">
       <fieldset className="min-w-0">
-        <legend className="mb-2 font-medium text-ink2">{text.day}</legend>
+        <legend className="mb-2">{text.day}</legend>
         <div className="days">
           {Array.from({ length: days + 1 }, (_, i) => addDays(today(), i)).map((d) => (
             <button
@@ -65,20 +65,20 @@ export function SlotPicker({ service, text, lang, days = 30, initial, onPick }: 
               onClick={() => setDay(d)}
             >
               <span className="text-label">{name(d, { weekday: "short" })}</span>
-              <span className="num text-heading font-semibold">{name(d, { day: "numeric" })}</span>
+              <span className="num text-heading font-medium">{name(d, { day: "numeric" })}</span>
               <span className="text-label">{name(d, { month: "short" })}</span>
             </button>
           ))}
         </div>
       </fieldset>
       <fieldset className="min-w-0" aria-live="polite">
-        <legend className="mb-2 font-medium text-ink2">{text.time}</legend>
+        <legend className="mb-2">{text.time}</legend>
         {error ? (
           <p className="text-live">{error}</p>
         ) : !slots ? (
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label={text.loading}>
             {Array.from({ length: 10 }, (_, i) => (
-              <span key={i} className="skel h-12" />
+              <span key={i} className="skel h-11" />
             ))}
           </div>
         ) : slots.length ? (

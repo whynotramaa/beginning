@@ -37,7 +37,7 @@ export function PackageForm() {
         ))}
         <div>
           <Button size="sm" onClick={() => setCount((n) => n + 1)}>
-            <Plus size={18} />
+            <Plus size={16} />
             Add benefit
           </Button>
         </div>

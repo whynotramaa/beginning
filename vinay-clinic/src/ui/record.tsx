@@ -38,15 +38,15 @@ export function RecordSheet({
     <article className="card grid gap-7">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
         <div className="flex items-center gap-3">
-          <Mark size={48} />
+          <Mark size={40} />
           <div>
-            <p className="font-head text-heading font-semibold">{lang === "ne" ? brand.ne : brand.en}</p>
+            <p className="text-heading font-medium">{lang === "ne" ? brand.ne : brand.en}</p>
             {profile.address && <p className="text-label">{profile.address}</p>}
             {profile.phone && <p className="text-label">{profile.phone}</p>}
           </div>
         </div>
         <div className="sm:text-right">
-          <p className="font-semibold">{profile.doctor_name ?? r.doctor_name}</p>
+          <p className="font-medium">{profile.doctor_name ?? r.doctor_name}</p>
           {profile.doctor_qualification && <p className="text-label">{profile.doctor_qualification}</p>}
           {profile.doctor_registration && <p className="text-label">{profile.doctor_registration}</p>}
         </div>
@@ -86,7 +86,7 @@ export function RecordSheet({
               {c.items.map((i, n) => (
                 <tr key={n}>
                   <td>
-                    <b className="font-semibold">{i.name}</b> {i.strength}
+                    <b className="font-medium">{i.name}</b> {i.strength}
                     <span className="block text-label text-ink2">
                       {i.formulation}
                       {i.route && ` · ${i.route}`}
@@ -118,7 +118,7 @@ export function RecordSheet({
           <ul className="rows sm:hidden print:hidden">
             {c.items.map((i, n) => (
               <li key={n}>
-                <p className="font-semibold">
+                <p className="font-medium">
                   {i.name} <span className="font-normal text-ink2">{i.strength}</span>
                 </p>
                 <p>{[doseText(i), timesText(i, m), mealText(i, m)].filter(Boolean).join(" · ")}</p>
@@ -145,7 +145,7 @@ export function RecordSheet({
       {c.follow_up.due_on && (
         <section className="keep">
           <h2 className="text-heading">{t.records.followUp}</h2>
-          <p className="num mt-1 font-semibold">{fmtDate(c.follow_up.due_on, lang)}</p>
+          <p className="num mt-1 font-medium">{fmtDate(c.follow_up.due_on, lang)}</p>
           {c.follow_up.note && <p>{c.follow_up.note}</p>}
         </section>
       )}

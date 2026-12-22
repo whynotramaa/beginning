@@ -23,7 +23,7 @@ export default async function Family() {
           variant="primary"
           trigger={
             <>
-              <UserPlus size={20} />
+              <UserPlus size={18} />
               {t.family.add}
             </>
           }
@@ -45,7 +45,7 @@ export default async function Family() {
             <li key={p.id} className="flex flex-wrap items-center gap-4">
               <Avatar seed={p.id} size={52} />
               <div className="min-w-40 flex-1">
-                <p className="font-semibold">
+                <p className="font-medium">
                   {p.full_name} <span className="num font-normal text-ink3">#{p.code}</span>
                 </p>
                 <p className="flex items-center gap-2 text-ink2">

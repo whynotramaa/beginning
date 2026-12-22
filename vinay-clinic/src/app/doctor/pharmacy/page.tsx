@@ -45,7 +45,7 @@ export default async function Pharmacy() {
             variant="primary"
             trigger={
               <>
-                <Plus size={20} />
+                <Plus size={18} />
                 Receive stock
               </>
             }
@@ -79,9 +79,9 @@ export default async function Pharmacy() {
           <ul className="rows">
             {d.requests.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-3">
-                <Avatar seed={r.patient_id} size={40} />
+                <Avatar seed={r.patient_id} />
                 <span className="min-w-48 flex-1">
-                  <span className="font-semibold">{r.patient_name}</span>
+                  <span className="font-medium">{r.patient_name}</span>
                   <span className="block text-ink2">{r.items.map((i) => i.name).join(", ")}</span>
                 </span>
                 <Sheet trigger="Give medicine" title={`Medicine for ${r.patient_name}`} close="Close">
@@ -92,7 +92,7 @@ export default async function Pharmacy() {
                       return (
                         <div key={n} className="grid gap-3 border-b border-line pb-5">
                           <p>
-                            <span className="font-semibold">{i.name}</span> {i.strength}
+                            <span className="font-medium">{i.name}</span> {i.strength}
                             <span className="block text-ink2">
                               {doseText(i)}, {i.days} days{i.quantity && `. Give ${i.quantity}`}
                             </span>
@@ -162,15 +162,15 @@ export default async function Pharmacy() {
             {d.batches.map((b) => (
               <li key={b.id} className="flex flex-wrap items-center gap-4">
                 <span className="min-w-48 flex-1">
-                  <span className="font-semibold">{b.medicine}</span> {b.strength}
+                  <span className="font-medium">{b.medicine}</span> {b.strength}
                   <span className="block text-ink2">
                     Batch {b.batch_no}, expires {fmtDate(b.expires_on)}
                     {b.location && `, ${b.location}`}
                   </span>
                 </span>
                 {b.expires_on <= today() && <Badge tone="live">Expired</Badge>}
-                <span className="num text-heading font-semibold">{b.quantity}</span>
-                <span className="num w-24 text-right text-ink2">{npr(b.price_paisa)}</span>
+                <span className="num text-heading font-medium">{b.quantity}</span>
+                <span className="num text-ink2 sm:w-24 sm:text-right">{npr(b.price_paisa)}</span>
                 <Sheet
                   size="sm"
                   variant="ghost"
@@ -219,7 +219,7 @@ export default async function Pharmacy() {
                     {m.note && `. ${m.note}`}. {fmtDateTime(m.at)}
                   </span>
                 </span>
-                <span className={`num font-semibold ${m.delta < 0 ? "text-live" : "text-good"}`}>
+                <span className={`num font-medium ${m.delta < 0 ? "text-live" : "text-good"}`}>
                   {m.delta > 0 && "+"}
                   {m.delta}
                 </span>

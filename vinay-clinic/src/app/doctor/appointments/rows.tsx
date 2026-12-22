@@ -22,8 +22,8 @@ export const AppointmentRows = ({ visits }: { visits: Appointment[] }) => (
         open = v.status === "BOOKED";
       return (
         <li key={v.id} className="flex flex-wrap items-center gap-3">
-          <span className="num w-20 font-semibold">{fmtTime(v.starts_at)}</span>
-          <Avatar seed={v.patient_id} size={40} />
+          <span className="num w-20 font-medium">{fmtTime(v.starts_at)}</span>
+          <Avatar seed={v.patient_id} />
           <span className="min-w-40 flex-1">
             <Link href={`/doctor/patients/${v.patient_id}`} className="font-medium hover:underline">
               {v.patient_name}

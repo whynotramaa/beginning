@@ -35,7 +35,7 @@ export default async function Packages() {
               {m.benefits.map((b) => (
                 <li key={b.id} className="flex justify-between gap-4">
                   <span>{pick(b.name_en, b.name_ne)}</span>
-                  <span className="num font-semibold">
+                  <span className="num font-medium">
                     {b.uses === null ? t.packages.unlimited : fill(t.packages.left, { n: b.uses - b.used })}
                   </span>
                 </li>

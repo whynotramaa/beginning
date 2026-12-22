@@ -55,14 +55,14 @@ export function Composer({
         maxLength={2000}
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        className="input min-h-[52px] flex-1"
+        className="input flex-1"
         rows={1}
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) e.currentTarget.form?.requestSubmit();
         }}
       />
       <Submit icon aria-label={send} disabled={!body.trim()}>
-        <Send size={20} />
+        <Send size={18} />
       </Submit>
     </ActionForm>
   );

@@ -24,10 +24,10 @@ export default async function Appointments({
     <Page title="Appointments" action={<ButtonLink href="/doctor/patients">Book for a patient</ButtonLink>}>
       <div className="flex flex-wrap items-center gap-2">
         <ButtonLink icon href={link(addDays(day, -span))} aria-label="Earlier">
-          <ChevronLeft size={20} />
+          <ChevronLeft size={18} />
         </ButtonLink>
         <ButtonLink icon href={link(addDays(day, span))} aria-label="Later">
-          <ChevronRight size={20} />
+          <ChevronRight size={18} />
         </ButtonLink>
         <h2 className="mr-auto px-2 text-heading">
           {fmtDate(day)}

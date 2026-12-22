@@ -13,7 +13,7 @@ export const SignOut = ({ label }: { label: string }) => (
     }}
   >
     <span>
-      <LogOut size={20} />
+      <LogOut size={18} />
     </span>
     {label}
   </button>

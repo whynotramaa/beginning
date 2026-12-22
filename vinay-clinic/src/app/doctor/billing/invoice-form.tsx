@@ -50,7 +50,7 @@ export function InvoiceForm({ patient }: { patient: string }) {
             aria-label={`Remove item ${n + 1}`}
             onClick={() => setLines((all) => all.filter((x) => x.key !== l.key))}
           >
-            <X size={20} />
+            <X size={18} />
           </Button>
         </div>
       ))}
@@ -59,7 +59,7 @@ export function InvoiceForm({ patient }: { patient: string }) {
           size="sm"
           onClick={() => setLines((all) => [...all, { key: all.at(-1)!.key + 1, quantity: "1", price: "" }])}
         >
-          <Plus size={18} />
+          <Plus size={16} />
           Add item
         </Button>
       </div>
@@ -70,7 +70,7 @@ export function InvoiceForm({ patient }: { patient: string }) {
         value={discount}
         onChange={(e) => setDiscount(e.target.value)}
       />
-      <p className="flex items-center justify-between border-t border-line pt-4 text-title font-semibold">
+      <p className="flex items-center justify-between border-t border-line pt-4 text-title font-medium">
         <span>Total</span>
         <Digits value={npr(Math.max(total, 0))} />
       </p>

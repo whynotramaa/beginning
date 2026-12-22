@@ -47,7 +47,7 @@ export default async function Visit({
         booked && visit.status === "BOOKED" ? (
           <span className="flex items-center gap-3">
             <span className="relative grid size-10 place-items-center rounded-full bg-accent text-on-accent">
-              <Check size={22} />
+              <Check size={18} />
               <Burst />
             </span>
             {t.book.done}
@@ -60,7 +60,7 @@ export default async function Visit({
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="num text-title font-semibold">{fmtTime(visit.starts_at, lang)}</p>
+            <p className="num text-title font-medium">{fmtTime(visit.starts_at, lang)}</p>
             <p className="text-heading text-ink2">{fmtDate(visit.starts_at, lang)}</p>
           </div>
           <Badge tone={visit.status === "BOOKED" ? "accent" : undefined}>

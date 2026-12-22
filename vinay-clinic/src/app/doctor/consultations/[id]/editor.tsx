@@ -234,7 +234,7 @@ export function Editor(props: Props) {
             lastItems.length > 0 &&
             !c.items.length && (
               <Button size="sm" onClick={() => edit({ items: lastItems })}>
-                <Copy size={16} />
+                <Copy size={14} />
                 Copy last prescription
               </Button>
             )

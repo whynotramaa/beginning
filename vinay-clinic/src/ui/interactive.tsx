@@ -70,12 +70,12 @@ export function Sheet({
           if (e.target === ref.current) ref.current.close();
         }}
       >
-        <div className="mb-5 flex items-center justify-between gap-4">
+        <div className="mb-4 flex items-center justify-between gap-4">
           <h2 id={id} className="text-heading">
             {title}
           </h2>
-          <Button variant="ghost" icon aria-label={close} onClick={() => ref.current?.close()}>
-            <X size={20} />
+          <Button variant="ghost" icon className="bleed-end" aria-label={close} onClick={() => ref.current?.close()}>
+            <X size={18} />
           </Button>
         </div>
         <SheetContext value={() => ref.current?.close()}>{open && children}</SheetContext>
@@ -100,11 +100,11 @@ export function CopyButton({ text, label, copied }: { text: string; label: strin
     >
       <span className="swap">
         <span data-off={on || undefined}>
-          <Copy size={18} />
+          <Copy size={16} />
           {label}
         </span>
         <span data-off={!on || undefined}>
-          <Check size={18} />
+          <Check size={16} />
           {copied}
         </span>
       </span>

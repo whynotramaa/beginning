@@ -47,11 +47,11 @@ export function DoseCheck({
           {text.skip}
         </button>
       )}
-      <label className="relative flex size-12 items-center justify-center">
+      <label className="relative flex size-(--control) items-center justify-end">
         <span className="sr-only">{text.take}</span>
         <input
           type="checkbox"
-          className="tick size-8"
+          className="tick size-7!"
           checked={shown === true}
           onChange={(e) => mark(e.target.checked)}
         />

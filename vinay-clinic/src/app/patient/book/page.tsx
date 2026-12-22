@@ -43,7 +43,7 @@ export default async function Book({
           id: p.id,
           name: p.full_name,
           detail: t.person[p.relation as "self"],
-          art: <Avatar seed={p.id} size={40} />,
+          art: <Avatar seed={p.id} />,
         }))}
         services={services.map((s) => ({
           id: s.id,

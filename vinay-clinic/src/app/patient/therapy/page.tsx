@@ -38,7 +38,7 @@ export default async function Therapy() {
                 <h3 className="text-label text-ink3">{t.therapy.next}</h3>
                 {next.length ? (
                   next.map((s) => (
-                    <p key={s.id} className="num font-semibold">
+                    <p key={s.id} className="num font-medium">
                       {fmtDateTime(s.starts_at, lang)}
                     </p>
                   ))

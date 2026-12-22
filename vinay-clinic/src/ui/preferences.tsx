@@ -20,11 +20,11 @@ export async function LanguageSwitch() {
 
 export async function ThemeSwitch() {
   const { t } = await i18n();
-  const dark = (await cookies()).get("theme")?.value === "lights";
+  const dark = (await cookies()).get("theme")?.value === "dark";
   return (
     <form action={toggleTheme}>
       <Button type="submit" variant="ghost" icon aria-label={t.nav.theme}>
-        {dark ? <Sun size={22} /> : <Moon size={22} />}
+        {dark ? <Sun size={18} /> : <Moon size={18} />}
       </Button>
     </form>
   );

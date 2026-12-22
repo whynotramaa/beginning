@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown } from "runeicons-react";
+import { ArrowRight } from "runeicons-react";
 import { brand } from "@/lib/brand";
 import type { Service } from "@/lib/clinic/booking";
 import { at, fmtTime, npr, today, weekday } from "@/lib/format";
@@ -32,19 +32,19 @@ export default async function Home() {
       new Date(Date.UTC(2023, 0, 1 + d)),
     );
   return (
-    <div className="grid gap-16 sm:gap-24">
+    <div className="grid gap-14 sm:gap-20">
       <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div className="grid gap-5">
-          <p className="rise font-medium text-accent-text">{pick(brand.en, brand.ne)}</p>
+          <p className="rise font-medium text-ink2">{pick(brand.en, brand.ne)}</p>
           <h1 className="rise text-display">{t.home.title}</h1>
           <p className="rise max-w-lg text-heading text-ink2" style={{ "--i": 1 } as React.CSSProperties}>
             {t.home.lead}
           </p>
           <div className="rise mt-2 flex flex-wrap gap-3" style={{ "--i": 2 } as React.CSSProperties}>
-            <ButtonLink href="/patient/book" variant="primary" size="lg">
+            <ButtonLink href="/patient/book" variant="accent" size="lg">
               {t.nav.book}
               <span className="nudge">
-                <ArrowRight size={20} />
+                <ArrowRight size={18} />
               </span>
             </ButtonLink>
             <ButtonLink href="/services" size="lg">
@@ -59,9 +59,9 @@ export default async function Home() {
         <h2 className="text-title">{t.home.stepsTitle}</h2>
         <ol className="mt-6 grid gap-x-10 md:grid-cols-3">
           {t.home.steps.map(([title, text], i) => (
-            <li key={title} className="grid content-start gap-2 border-t border-line py-5">
-              <span className="num text-title font-semibold text-accent-text" aria-hidden>
-                {i + 1}
+            <li key={title} className="grid content-start gap-1.5 border-t border-line py-5">
+              <span className="num text-label text-ink3" aria-hidden>
+                {(i + 1).toLocaleString(lang === "ne" ? "ne-NP" : "en-GB")}
               </span>
               <h3 className="text-heading">{title}</h3>
               <p className="text-ink2">{text}</p>
@@ -85,7 +85,7 @@ export default async function Home() {
         <section key={p.id} className="card grid gap-6 md:grid-cols-2">
           <div className="grid content-start gap-2">
             <h2 className="text-title">{pick(p.name_en, p.name_ne)}</h2>
-            <p className="num text-title font-semibold text-accent-text">{npr(p.price_paisa)}</p>
+            <p className="num text-title font-medium">{npr(p.price_paisa)}</p>
             <p className="text-ink2">{pick(p.terms_en, p.terms_ne)}</p>
           </div>
           <ul className="rows">
@@ -105,14 +105,14 @@ export default async function Home() {
             <h2 className="text-title">{t.home.hours}</h2>
             <Badge tone={isOpen ? "good" : undefined}>{isOpen ? t.home.openNow : t.home.closedNow}</Badge>
           </div>
-          <dl className="card rows">
+          <dl className="rows border-y border-line py-3">
             {week.map((g) => (
               <div key={g.from} className="flex justify-between gap-4">
                 <dt>
                   {g.to - g.from === 6 ? t.home.everyDay : dayName(g.from)}
                   {g.to - g.from < 6 && g.to > g.from && ` - ${dayName(g.to)}`}
                 </dt>
-                <dd className="num text-right font-semibold">
+                <dd className="num text-right font-medium">
                   {g.spans.length
                     ? g.spans.map((s) => (
                         <span key={s} className="block">
@@ -127,16 +127,14 @@ export default async function Home() {
         </div>
         <div>
           <h2 className="mb-4 text-title">{t.home.faqTitle}</h2>
-          <div className="card rows">
+          <div className="rows border-y border-line py-3">
             {t.home.faq.map(([q, a]) => (
               <details key={q} className="more" name="faq">
                 <summary>
                   {q}
-                  <span className="chev">
-                    <ChevronDown size={20} />
-                  </span>
+                  <span className="plus" aria-hidden />
                 </summary>
-                <p className="pb-3 text-ink2">{a}</p>
+                <p className="pt-2 text-ink2">{a}</p>
               </details>
             ))}
           </div>

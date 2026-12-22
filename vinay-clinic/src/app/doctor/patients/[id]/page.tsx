@@ -105,10 +105,10 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         </div>
       </header>
       {(!h || h.allergy_status === "unassessed") && (
-        <Alert tone="warn" icon={<TriangleAlert size={20} />} title="Allergies have not been checked" />
+        <Alert tone="warn" icon={<TriangleAlert size={18} />} title="Allergies have not been checked" />
       )}
       {h?.allergy_status === "known" && (
-        <Alert tone="live" icon={<TriangleAlert size={20} />} title={`Allergies: ${h.allergies}`} />
+        <Alert tone="live" icon={<TriangleAlert size={18} />} title={`Allergies: ${h.allergies}`} />
       )}
       <div className="grid items-start gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="grid min-w-0 gap-4">
@@ -119,7 +119,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
                   <li key={e.id}>
                     <Link href={`/doctor/consultations/${e.id}`} className="flex items-center gap-4">
                       <span className="min-w-0 flex-1">
-                        <span className="block font-semibold">
+                        <span className="block font-medium">
                           {e.confirmed || e.complaint || "No complaint recorded"}
                         </span>
                         <span className="text-ink2">{fmtDate(e.created_at)}</span>
@@ -181,7 +181,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
                             <ActionForm action={reviewDocument}>
                               <Hidden id={x.id} status="WITHDRAWN" />
                               <HoldSubmit size="sm" hint="Keep holding">
-                                Remove
+                                Hold to remove
                               </HoldSubmit>
                             </ActionForm>
                           </>
@@ -235,7 +235,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
               <ul className="rows">
                 {d.visits.map((v) => (
                   <li key={v.id}>
-                    <span className="num font-semibold">
+                    <span className="num font-medium">
                       {fmtDate(v.starts_at)}, {fmtTime(v.starts_at)}
                     </span>
                     <span className="block text-ink2">{v.name_en}</span>
@@ -271,9 +271,9 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
                 {d.invoices.slice(0, 8).map((i) => (
                   <li key={i.id}>
                     <Link href={`/doctor/billing/${i.id}`} className="flex items-center justify-between gap-3">
-                      <span className="num">{i.number}</span>
-                      <span className="num ml-auto font-semibold">{npr(i.total_paisa)}</span>
+                      <span className="num mr-auto">{i.number}</span>
                       <PaymentBadge invoice={i} t={en.bills} />
+                      <span className="num min-w-20 text-right font-medium">{npr(i.total_paisa)}</span>
                     </Link>
                   </li>
                 ))}

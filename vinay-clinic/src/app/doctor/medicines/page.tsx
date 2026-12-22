@@ -61,7 +61,7 @@ export default async function Medicines() {
           variant="primary"
           trigger={
             <>
-              <Plus size={20} />
+              <Plus size={18} />
               Add medicine
             </>
           }
@@ -78,7 +78,7 @@ export default async function Medicines() {
             {list.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center gap-3">
                 <span className="min-w-40 flex-1">
-                  <span className="font-semibold">{m.name}</span> {m.strength}
+                  <span className="font-medium">{m.name}</span> {m.strength}
                   <span className="block text-ink2">{[m.formulation, m.manufacturer].filter(Boolean).join(", ")}</span>
                 </span>
                 {!m.active && <Badge>Not in use</Badge>}

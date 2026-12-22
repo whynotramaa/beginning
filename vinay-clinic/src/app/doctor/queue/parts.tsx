@@ -30,7 +30,7 @@ const Move = ({
 }) => (
   <ActionForm action={moveEntry} quiet>
     <Hidden entry={entry} to={to} />
-    <Submit variant={primary ? "primary" : "soft"}>{children}</Submit>
+    <Submit variant={primary ? "accent" : "soft"}>{children}</Submit>
   </ActionForm>
 );
 
@@ -41,13 +41,13 @@ export function Current({ queue }: { queue: Entry[] }) {
     <section className="card flex flex-wrap items-center gap-5">
       {now ? (
         <>
-          <Avatar seed={now.patient_id} size={72} />
+          <Avatar seed={now.patient_id} size={56} />
           <div className="min-w-48 flex-1">
             <p className="flex items-center gap-2">
-              <span className="num font-semibold text-accent-text">{token(now.token)}</span>
+              <span className="num font-medium text-accent-text">{token(now.token)}</span>
               <QueueBadge status={now.status} />
             </p>
-            <p className="text-title font-head font-semibold">{now.patient_name}</p>
+            <p className="text-title font-medium">{now.patient_name}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {now.status === "CALLED" ? (
@@ -64,7 +64,7 @@ export function Current({ queue }: { queue: Entry[] }) {
                 <Move entry={now.id} to="complete">
                   End visit
                 </Move>
-                <ButtonLink variant="primary" href={`/doctor/consultations/${now.encounter_id}`}>
+                <ButtonLink variant="accent" href={`/doctor/consultations/${now.encounter_id}`}>
                   Open consultation
                 </ButtonLink>
               </>
@@ -74,14 +74,14 @@ export function Current({ queue }: { queue: Entry[] }) {
       ) : (
         <>
           <div className="min-w-48 flex-1">
-            <p className="text-title font-head font-semibold">{waiting ? `${waiting} waiting` : "Nobody is waiting"}</p>
+            <p className="text-title font-medium">{waiting ? `${waiting} waiting` : "Nobody is waiting"}</p>
             <p className="text-ink2">
               {waiting ? "Call the next patient when you are ready." : "Check in a patient to give them a token."}
             </p>
           </div>
           {waiting > 0 ? (
             <ActionForm action={next} quiet>
-              <Submit size="lg">Call next</Submit>
+              <Submit variant="accent">Call next</Submit>
             </ActionForm>
           ) : (
             <ButtonLink href="/doctor/patients">Find a patient</ButtonLink>
@@ -96,7 +96,7 @@ export const UrgentRequests = ({ items }: { items: Urgent[] }) =>
   items.map((u) => (
     <section key={u.id} className="alert rise flex-wrap" data-tone="live">
       <div className="min-w-56 flex-1">
-        <p className="font-semibold">
+        <p className="font-medium">
           {token(u.token)} {u.patient_name} asks to be seen sooner
         </p>
         <p>{u.reason}</p>
@@ -119,8 +119,8 @@ export function QueueList({ queue, busy }: { queue: Entry[]; busy: boolean }) {
     <ul className="rows">
       {queue.map((e, i) => (
         <li key={e.id} className="rise flex flex-wrap items-center gap-3" style={{ "--i": i } as React.CSSProperties}>
-          <span className="num w-20 font-semibold">{token(e.token)}</span>
-          <Avatar seed={e.patient_id} size={40} />
+          <span className="num w-20 font-medium">{token(e.token)}</span>
+          <Avatar seed={e.patient_id} />
           <span className="min-w-36 flex-1">
             <a href={`/doctor/patients/${e.patient_id}`} className="font-medium hover:underline">
               {e.patient_name}
@@ -145,8 +145,8 @@ export function QueueList({ queue, busy }: { queue: Entry[]; busy: boolean }) {
           {["WAITING", "SKIPPED"].includes(e.status) && (
             <ActionForm action={moveEntry}>
               <Hidden entry={e.id} to="cancel" />
-              <HoldSubmit variant="ghost" size="sm" hint="Hold to remove">
-                Remove
+              <HoldSubmit variant="ghost" size="sm" hint="Keep holding">
+                Hold to remove
               </HoldSubmit>
             </ActionForm>
           )}
